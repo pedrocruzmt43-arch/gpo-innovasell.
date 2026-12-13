@@ -3,363 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Innovasell — GPO, Produtividade &amp; PRÓ</title>
+  <title>INNOVASELL — Controle de Produtividade, ABS &amp; PRÓ</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: #f1f5f9; color: #0f172a; min-height: 100vh; }
-    .topo-barra { background: #0f172a; color: #fff; padding: 14px 16px; border-bottom: 3px solid #529e32; }
-    .topo-inner { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .selo-marca { background: #fff; color: #7c2898; padding: 6px 12px; border-radius: 8px; font-weight: 900; font-size: 14px; letter-spacing: 0.8px; border-left: 5px solid #529e32; display: inline-flex; align-items: center; gap: 6px; }
-    .selo-marca span { color: #529e32; font-size: 10px; font-weight: 800; text-transform: uppercase; }
-    .titulo-sistema { font-size: 15px; font-weight: 700; line-height: 1.2; }
-    .subtitulo-sistema { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .container { max-width: 1020px; margin: 16px auto; padding: 0 14px 36px; }
-    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
-    .abas { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
-    .aba { flex: 1 0 auto; padding: 9px 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .aba.ativa { background: #0f172a; color: #fff; border-color: #0f172a; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; color: #0f172a; }
+    body { background: #eef2f6; color: #0f172a; min-height: 100vh; padding: 14px; }
+    .shell { max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); overflow: hidden; }
+    .header-app { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; }
+    .brand-box { display: flex; flex-direction: column; }
+    .brand-title { font-size: 20px; font-weight: 900; color: #6b21a8; letter-spacing: 0.5px; line-height: 1.1; }
+    .brand-sub { font-size: 13px; font-weight: 700; color: #16a34a; margin-top: 2px; }
+    .user-box { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .btn-sair { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-sair:hover { background: #b91c1c; }
+
+    .body-app { padding: 18px 20px 28px; }
+    .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { flex: 1 1 130px; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; transition: 0.15s; }
+    .tab-btn:hover { background: #e2e8f0; }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .filtros-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin: 10px 0 5px; }
+    .filtros-grid label { margin-top: 0; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; color: #0f172a; }
     textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid #059669; border-color: #059669; }
-    button.btn { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #059669; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
-    button.btn:hover { background: #047857; }
-    button.btn-escuro { background: #0f172a; }
-    button.btn-escuro:hover { background: #1e293b; }
-    button.btn-perigo { background: #dc2626; }
-    button.btn-perigo:hover { background: #b91c1c; }
-    button.btn-peq { width: auto; margin-top: 0; padding: 7px 11px; font-size: 12px; border-radius: 6px; }
-    .erro { color: #dc2626; font-size: 12px; font-weight: 700; margin-top: 8px; }
-    .ok { color: #059669; font-size: 12px; font-weight: 700; margin-top: 8px; }
-    .aviso-box { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; }
-    .faixa-dia { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
-    .info-nuvem { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; line-height: 1.5; }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
-    .card small { color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; display: block; }
-    .card strong { font-size: 19px; color: #0f172a; margin-top: 4px; display: block; }
-    .tabela-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid #e2e8f0; border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 8px; text-align: left; }
-    th { background: #f1f5f9; color: #475569; font-weight: 700; text-transform: uppercase; font-size: 11px; }
-    .item-lista { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 12px; }
-    .item-alerta { border-color: #fecdd3; background: #fff1f2; }
-    .badge-ok { background: #dcfce7; color: #166534; padding: 3px 7px; border-radius: 6px; font-weight: 700; font-size: 11px; display: inline-block; }
-    .badge-no { background: #fee2e2; color: #991b1b; padding: 3px 7px; border-radius: 6px; font-weight: 700; font-size: 11px; display: inline-block; }
-    .oculto { display: none; }
-    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
+
+    .btn { width: 100%; padding: 12px 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 12px; color: #fff; background: #16a34a; }
+    .btn:hover { background: #15803d; }
+    .btn-dark { background: #0f172a; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-blue { background: #0284c7; }
+    .btn-blue:hover { background: #0369a1; }
+    .btn-red { background: #dc2626; }
+    .btn-red:hover { background: #b91c1c; }
+    .btn-sm { width: auto; margin-top: 0; padding: 6px 10px; font-size: 12px; border-radius: 8px; display: inline-block; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+    .card small { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .card strong { display: block; font-size: 20px; margin-top: 4px; color: #0f172a; }
+
+    .info-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #334155; margin-bottom: 14px; line-height: 1.5; }
+    .warn-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #78350f; margin-bottom: 14px; line-height: 1.5; }
+    .banner-blue { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 14px; }
+    .msg-ok { color: #15803d; font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .msg-err { color: #dc2626; font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f1f5f9; color: #334155; font-size: 12px; text-transform: uppercase; }
+
+    .list-card { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .list-card.alert { background: #fff1f2; border-color: #fecdd3; }
+    .badge-ok { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge-no { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+
+    .hidden { display: none; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="topo-barra">
-    <div class="topo-inner">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div class="selo-marca">INNOVASELL <span>GPO</span></div>
-        <div>
-          <div class="titulo-sistema">GPO — Controle de Produtividade &amp; PRÓ</div>
-          <div class="subtitulo-sistema">Turno Base 08:00–17:00 • ABS (0–100% / Limite 2,5%) • PRÓ</div>
-        </div>
+  <div class="shell">
+    <div class="header-app">
+      <div class="brand-box">
+        <div class="brand-title">INNOVASELL</div>
+        <div class="brand-sub">Controle de Produtividade, ABS &amp; PRÓ</div>
       </div>
-      <div id="areaUsuario" style="display:flex; align-items:center; gap:8px;"></div>
+      <div id="topUserArea" class="user-box"></div>
     </div>
-  </div>
 
-  <div class="container">
-    <div class="box">
+    <div class="body-app">
       <!-- LOGIN -->
-      <div id="telaLogin">
-        <div class="abas">
-          <button type="button" id="abaOp" class="aba ativa" onclick="trocarAbaLogin('op')">Operador</button>
-          <button type="button" id="abaGe" class="aba" onclick="trocarAbaLogin('ge')">Gestão</button>
+      <div id="viewLogin">
+        <div class="tabs-bar">
+          <button type="button" id="loginTabOp" class="tab-btn active" onclick="switchLoginTab('op')">Operador</button>
+          <button type="button" id="loginTabGe" class="tab-btn" onclick="switchLoginTab('ge')">Gestão</button>
         </div>
 
-        <div id="formOp">
-          <label for="matInput">Matrícula</label>
-          <input id="matInput" type="text" placeholder="Ex: 1001" onkeydown="if(event.key==='Enter')entrarOperador()" />
-          <div id="msgOp" class="erro"></div>
-          <button type="button" class="btn" onclick="entrarOperador()">Entrar</button>
+        <div id="panelLoginOp">
+          <label for="opMatInput">Matrícula do Colaborador</label>
+          <input id="opMatInput" type="text" placeholder="Ex: 1001" onkeydown="if(event.key==='Enter')loginOperador()" />
+          <div id="errLoginOp" class="msg-err"></div>
+          <button type="button" class="btn" onclick="loginOperador()">Entrar</button>
         </div>
 
-        <div id="formGe" class="oculto">
-          <label for="gestorNome">Gestor</label>
-          <input id="gestorNome" type="text" placeholder="Nome do gestor" />
-          <label for="gestorSenha">Senha</label>
-          <input id="gestorSenha" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')entrarGestor()" />
-          <div id="msgGe" class="erro"></div>
-          <button type="button" class="btn btn-escuro" onclick="entrarGestor()">Entrar na Gestão</button>
+        <div id="panelLoginGe" class="hidden">
+          <label for="geNomeInput">Gestor</label>
+          <input id="geNomeInput" type="text" placeholder="Ex: Pedro Cruz" />
+          <label for="geSenhaInput">Senha</label>
+          <input id="geSenhaInput" type="password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')loginGestor()" />
+          <div id="errLoginGe" class="msg-err"></div>
+          <button type="button" class="btn btn-dark" onclick="loginGestor()">Entrar na Gestão</button>
         </div>
       </div>
 
-      <!-- OPERADOR (APENAS O DO DIA) -->
-      <div id="telaOperador" class="oculto">
-        <div id="opFaixaDia" class="faixa-dia">Lançamentos de hoje</div>
-        <div id="opAvisoOc" class="aviso-box oculto"></div>
+      <!-- OPERADOR (APENAS LANÇAMENTOS DE HOJE) -->
+      <div id="viewOperador" class="hidden">
+        <div id="opTodayBanner" class="banner-blue">Lançamentos de hoje</div>
+        <div id="opDiscAlert" class="warn-box hidden"></div>
 
         <div class="cards">
-          <div class="card"><small>Horas Úteis (Hoje)</small><strong id="opHoras">0,00h</strong></div>
-          <div class="card"><small>Produtividade (Hoje)</small><strong id="opProd" style="color:#059669;">0,0%</strong></div>
-          <div class="card"><small>Café / Abonadas (Hoje)</small><strong id="opNeutras" style="color:#0369a1;">0,00h</strong></div>
-          <div class="card"><small>Hora Extra (Hoje)</small><strong id="opExtra">0,00h</strong></div>
+          <div class="card"><small>Horas Úteis (Hoje)</small><strong id="opSumHoras">0,00h</strong></div>
+          <div class="card"><small>Produtividade (Hoje)</small><strong id="opSumProd" style="color:#16a34a;">0,0%</strong></div>
+          <div class="card"><small>Café / Abonadas (Hoje)</small><strong id="opSumNeutras" style="color:#0284c7;">0,00h</strong></div>
+          <div class="card"><small>Hora Extra (Hoje)</small><strong id="opSumExtra">0,00h</strong></div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="row-2">
           <div>
-            <label for="opInicio">Início</label>
-            <input id="opInicio" type="time" value="08:00" />
+            <label for="opHoraIni">Início</label>
+            <input id="opHoraIni" type="time" value="08:00" />
           </div>
           <div>
-            <label for="opFim">Fim</label>
-            <input id="opFim" type="time" value="10:00" />
+            <label for="opHoraFim">Fim</label>
+            <input id="opHoraFim" type="time" value="10:00" />
           </div>
         </div>
 
-        <label for="opAtividade">Atividade</label>
-        <select id="opAtividade" onchange="ajustarQtd()"></select>
+        <label for="opAtivSelect">Atividade</label>
+        <select id="opAtivSelect" onchange="toggleOpQtd()"></select>
 
-        <label for="opQtd">Quantidade</label>
-        <input id="opQtd" type="number" min="0" placeholder="Ex: 40" />
+        <label for="opQtdInput">Quantidade</label>
+        <input id="opQtdInput" type="number" min="0" placeholder="Ex: 40" />
 
-        <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin-top:10px;">
-          <input id="opExtraCheck" type="checkbox" style="width:auto;" /> Feriado / Hora Extra
+        <label style="display:flex; align-items:center; gap:8px; font-weight:600; margin-top:12px;">
+          <input id="opExtraChk" type="checkbox" style="width:auto;" /> Feriado / Hora Extra
         </label>
 
-        <button type="button" class="btn" id="btnSalvarOp" onclick="salvarAtividade()">Lançar Hoje</button>
-        <div id="msgSyncOp" class="ok"></div>
+        <button type="button" class="btn" onclick="lancarHojeOperador()">Lançar Hoje</button>
+        <div id="opStatusMsg" class="msg-ok"></div>
 
-        <div class="tabela-wrap">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Hora</th><th>Tempo</th><th>Atividade</th><th>Qtd</th><th>%</th></tr>
             </thead>
-            <tbody id="opLista"></tbody>
+            <tbody id="opTodayRows"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- GESTOR -->
-      <div id="telaGestor" class="oculto">
-        <div class="abas">
-          <button type="button" id="abaRastreio" class="aba ativa" onclick="trocarAbaGestor('rastreio')">Base Nuvem (Lançamentos)</button>
-          <button type="button" id="abaApuracao" class="aba" onclick="trocarAbaGestor('apuracao')">Planilha: Produtividade &amp; PRÓ</button>
-          <button type="button" id="abaAbs" class="aba" onclick="trocarAbaGestor('abs')">ABS &amp; Ponto (08h–17h)</button>
-          <button type="button" id="abaOcorrencias" class="aba" onclick="trocarAbaGestor('ocorrencias')">Ocorrências / 3x RNC</button>
-          <button type="button" id="abaFeedbacks" class="aba" onclick="trocarAbaGestor('feedbacks')">Feedbacks</button>
-          <button type="button" id="abaDesligamentos" class="aba" onclick="trocarAbaGestor('desligamentos')">Desligamentos</button>
-          <button type="button" id="abaEquipe" class="aba" onclick="trocarAbaGestor('equipe')">Equipe</button>
-          <button type="button" id="abaNuvem" class="aba" onclick="trocarAbaGestor('nuvem')">Vincular 2 Planilhas</button>
+      <!-- GESTÃO COMPLETA -->
+      <div id="viewGestor" class="hidden">
+        <div class="tabs-bar">
+          <button type="button" id="tab_lancamentos" class="tab-btn active" onclick="switchGestorTab('lancamentos')">Lançamentos</button>
+          <button type="button" id="tab_apuracao" class="tab-btn" onclick="switchGestorTab('apuracao')">Apuração / PRÓ</button>
+          <button type="button" id="tab_equipe" class="tab-btn" onclick="switchGestorTab('equipe')">Equipe</button>
+          <button type="button" id="tab_abs" class="tab-btn" onclick="switchGestorTab('abs')">Faltas &amp; Atrasos</button>
+          <button type="button" id="tab_ocorrencias" class="tab-btn" onclick="switchGestorTab('ocorrencias')">Advertências &amp; Erros</button>
+          <button type="button" id="tab_feedbacks" class="tab-btn" onclick="switchGestorTab('feedbacks')">Feedbacks</button>
+          <button type="button" id="tab_desligamentos" class="tab-btn" onclick="switchGestorTab('desligamentos')">Desligamentos</button>
+          <button type="button" id="tab_planilhas" class="tab-btn" onclick="switchGestorTab('planilhas')">2 Planilhas / Nuvem</button>
         </div>
 
-        <div id="barraFiltrosGestor" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <div id="gestorFilters" class="filtros-grid">
           <div>
-            <label for="filtroMes">Mês de referência</label>
-            <select id="filtroMes" onchange="atualizarVisaoGestor()"></select>
+            <label for="filterMes">Mês de Referência</label>
+            <select id="filterMes" onchange="refreshGestorView()"></select>
           </div>
           <div>
-            <label for="filtroEquipe">Colaborador</label>
-            <select id="filtroEquipe" onchange="renderRastreio()"></select>
+            <label for="filterColab">Colaborador</label>
+            <select id="filterColab" onchange="refreshGestorView()"></select>
           </div>
         </div>
 
-        <!-- 1. BASE NUVEM (LANÇAMENTOS DO DIA / MÊS + EXPORTAÇÃO PARA CTRL+V / ARQUIVAMENTO) -->
-        <div id="painelRastreio">
-          <div class="info-nuvem">
-            <strong>Rotina de Fim de Dia (Base Nuvem):</strong> Revise os lançamentos do dia/mês, clique em <strong>Copiar Relatório p/ Base Nuvem (Ctrl+V)</strong> ou <strong>Baixar CSV Base Nuvem</strong> para colar direto na planilha/aba <code>Base_Nuvem</code> e arquivar.
+        <!-- ABA 1: LANÇAMENTOS / BASE NUVEM -->
+        <div id="sec_lancamentos">
+          <div class="info-box">
+            <strong>Base Nuvem &amp; Lançamentos:</strong> Revise os lançamentos do dia ou mês, copie com <strong>Ctrl+V</strong> ou baixe o <strong>CSV</strong> para lançar na planilha <strong>Innovasell - Matriz Nuvem (Lançamentos GPO) V2</strong>.
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:12px; color:#475569;" id="resumoRastreioCount">0 registro(s) exibido(s).</span>
+            <span id="lancCountLabel" style="font-size:13px; font-weight:700; color:#334155;">0 lançamento(s)</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-peq" onclick="copiarRelatorioBaseNuvem()">Copiar p/ Base Nuvem (Ctrl+V)</button>
-              <button type="button" class="btn btn-peq btn-escuro" onclick="baixarCsvBaseNuvem()">Baixar CSV Base Nuvem</button>
-              <button type="button" class="btn btn-peq btn-escuro" onclick="sincronizarNuvem()">Sincronizar Nuvem</button>
+              <button type="button" class="btn btn-sm" onclick="copiarBaseNuvem()">Copiar p/ Base Nuvem (Ctrl+V)</button>
+              <button type="button" class="btn btn-sm btn-blue" onclick="baixarCsvBaseNuvem()">Baixar CSV Base Nuvem</button>
+              <button type="button" class="btn btn-sm btn-red" onclick="backupELimparBase()">Backup &amp; Limpar Base Local</button>
             </div>
           </div>
-          <div id="msgRastreio" class="ok"></div>
-          <div class="tabela-wrap">
+          <div id="msgLancamentos" class="msg-ok"></div>
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr><th>Data</th><th>Mat.</th><th>Nome</th><th>Hora</th><th>Tempo</th><th>Atividade</th><th>Qtd</th><th>Ação</th></tr>
               </thead>
-              <tbody id="listaRastreio"></tbody>
+              <tbody id="tbodyLancamentos"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 2. PLANILHA: PRODUTIVIDADE & PRÓ -->
-        <div id="painelApuracao" class="oculto">
-          <div class="info-nuvem">
-            <strong>Regras do PRÓ (Planilha Produtividade &amp; PRÓ):</strong><br/>
-            • <strong>Produtividade:</strong> meta $\ge 87,0\%$ nas horas produtivas.<br/>
-            • <strong>ABS Mensal (0% a 100%):</strong> limite máximo de <strong>2,5%</strong> sobre as horas previstas do mês (base 08:00–17:00). Qualquer falta, atraso ou atestado entra na conta.<br/>
-            • <strong>Horas Trabalhadas vs. Previstas:</strong> horas produtivas devem atingir as horas líquidas previstas do mês ($	ext{Horas Previstas} - 	ext{Horas ABS}$).<br/>
-            • <strong>Disciplina:</strong> 1 Advertência Formal ou acúmulo de 3 RNCs suspende o PRÓ por <strong>6 meses (180 dias)</strong>.
+        <!-- ABA 2: APURAÇÃO / PRÓ -->
+        <div id="sec_apuracao" class="hidden">
+          <div class="info-box">
+            <strong>Regras do PRÓ:</strong> Produtividade <strong>≥ 87,0%</strong> • ABS Mensal (0% a 100%) <strong>≤ 2,50%</strong> • Horas produtivas compatíveis com as horas líquidas do mês • <strong>1 Advertência</strong> ou <strong>3 RNCs</strong> suspende o PRÓ por <strong>6 meses (180 dias)</strong>.
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button type="button" class="btn btn-peq btn-escuro" onclick="copiarSheets()">Copiar p/ Planilha PRÓ (Ctrl+V)</button>
-            <button type="button" class="btn btn-peq" onclick="baixarCSV()">Baixar CSV Produtividade &amp; PRÓ</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-dark" onclick="copiarApuracaoPro()">Copiar p/ Planilha PRÓ (Ctrl+V)</button>
+            <button type="button" class="btn btn-sm" onclick="baixarCsvApuracaoPro()">Baixar CSV Produtividade &amp; PRÓ</button>
           </div>
-          <div id="msgApuracao" class="ok"></div>
-          <div class="tabela-wrap">
+          <div id="msgApuracao" class="msg-ok"></div>
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Colaborador</th>
                   <th>Horas Prev.</th>
                   <th>Horas Prod.</th>
-                  <th>ABS (%) / Horas</th>
+                  <th>ABS (0–100%)</th>
                   <th>Produtividade</th>
-                  <th>Ocorrências / RNC</th>
+                  <th>Ocorrências / 6M</th>
                   <th>Status PRÓ</th>
                   <th>Prêmio</th>
                 </tr>
               </thead>
-              <tbody id="listaApuracao"></tbody>
+              <tbody id="tbodyApuracao"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- 3. ABS & PONTO (BASE 08:00 ÀS 17:00 = 8H ÚTEIS/DIA + MEDIÇÃO 0 A 100% DO MÊS) -->
-        <div id="painelAbs" class="oculto">
-          <div class="info-nuvem">
-            <strong>Medição de ABS do Mês (0% a 100%) — Turno Base 08:00 às 17:00 (8h úteis/dia):</strong><br/>
-            Atualize os <strong>dias úteis a trabalhar no mês</strong> (ex.: Janeiro = 21 dias úteis $ightarrow$ 168,0h). Lance <strong>Falta</strong>, <strong>Atraso</strong> (hora de entrada após 08:00) ou <strong>Atestado</strong> para medir o ABS de <strong>0% a 100%</strong> e verificar se passou de <strong>2,5%</strong>.
+        <!-- ABA 3: EQUIPE (ADICIONAR, EDITAR, ATIVAR/INATIVAR, EXCLUIR) -->
+        <div id="sec_equipe" class="hidden">
+          <div class="info-box">
+            <strong>Gestão de Equipe:</strong> Adicione novos colaboradores, edite matrícula/nome, altere <strong>Ativo / Inativo</strong> ou remova cadastros incorretos.
           </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="row-2">
             <div>
-              <label for="absDiasMes">Dias úteis a trabalhar no mês (Ex: Jan = 21)</label>
-              <input id="absDiasMes" type="number" min="1" max="31" value="21" onchange="atualizarBaseMesAbs()" />
+              <label for="eqMat">Matrícula</label>
+              <input id="eqMat" type="text" placeholder="Ex: 1005" />
             </div>
             <div>
-              <label for="absHorasDia">Horas úteis por dia (Padrão 08h–17h = 8h)</label>
-              <input id="absHorasDia" type="number" step="0.5" min="1" max="12" value="8" onchange="atualizarBaseMesAbs()" />
+              <label for="eqNome">Nome Completo</label>
+              <input id="eqNome" type="text" placeholder="Nome do colaborador" />
             </div>
           </div>
-          <div id="resumoBaseMesAbs" class="faixa-dia" style="margin-top:10px;">Base do mês: 21 dias x 8,0h = 168,0h (Limite 2,5% = 4,20h)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn btn-sm" onclick="salvarColaboradorEquipe()">Salvar / Adicionar Colaborador</button>
+            <button type="button" class="btn btn-sm btn-dark" onclick="limparFormEquipe()">Limpar Campos</button>
+          </div>
+          <div id="msgEquipe" class="msg-ok"></div>
 
-          <label for="absColab">Colaborador</label>
-          <select id="absColab"></select>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mat.</th><th>Nome</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="tbodyEquipe"></tbody>
+            </table>
+          </div>
+        </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <!-- ABA 4: FALTAS & ATRASOS (ABS 0-100%, BASE 08:00-17:00) -->
+        <div id="sec_abs" class="hidden">
+          <div class="info-box">
+            <strong>Faltas &amp; Atrasos (Turno Base 08:00–17:00 | ABS de 0% a 100%):</strong> Configure os <strong>dias úteis do mês</strong> (ex.: 21 dias úteis x 8,0h = 168,00h; limite de 2,5% = 4,20h). Lance <strong>Atraso</strong> (informando a hora de entrada após 08:00), <strong>Falta</strong> ou <strong>Atestado</strong>.
+          </div>
+          <div class="row-2">
             <div>
-              <label for="absDataEvento">Data do registro</label>
-              <input id="absDataEvento" type="date" />
+              <label for="absDiasUteis">Dias úteis a trabalhar no mês</label>
+              <input id="absDiasUteis" type="number" min="1" max="31" value="21" onchange="salvarParametroMes()" />
             </div>
             <div>
-              <label for="absTipo">Ocorrência de Ponto / ABS</label>
-              <select id="absTipo" onchange="alternarCamposAbs()">
+              <label for="absHorasDia">Horas úteis por dia (08:00–17:00 = 8h)</label>
+              <input id="absHorasDia" type="number" step="0.5" min="1" max="12" value="8" onchange="salvarParametroMes()" />
+            </div>
+          </div>
+          <div id="absBaseResumo" class="banner-blue" style="margin-top:12px;">Base do mês: 21 dias x 8,0h = 168,0h (Limite 2,5% = 4,20h)</div>
+
+          <div class="row-2">
+            <div>
+              <label for="absColabSel">Colaborador</label>
+              <select id="absColabSel"></select>
+            </div>
+            <div>
+              <label for="absDataInp">Data</label>
+              <input id="absDataInp" type="date" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="absTipoSel">Tipo de Ocorrência</label>
+              <select id="absTipoSel" onchange="toggleAbsInputs()">
                 <option value="ATRASO">Atraso (informar hora de entrada)</option>
                 <option value="FALTA">Falta (dia inteiro — 8,0h)</option>
-                <option value="ATESTADO">Atestado (dia inteiro ou horas)</option>
-                <option value="AJUSTE_HORAS">Ajuste manual de horas ABS</option>
+                <option value="ATESTADO">Atestado (informar horas)</option>
+                <option value="AJUSTE">Ajuste manual de horas ABS</option>
               </select>
+            </div>
+            <div id="boxHoraEntrada">
+              <label for="absHoraEntrada">Hora de Entrada (após 08:00)</label>
+              <input id="absHoraEntrada" type="time" value="08:30" />
+            </div>
+            <div id="boxHorasAbs" class="hidden">
+              <label for="absHorasQtd">Horas de Ausência / Atestado</label>
+              <input id="absHorasQtd" type="number" step="0.25" min="0" value="8" />
             </div>
           </div>
 
-          <div id="blocoHoraEntrada">
-            <label for="absHoraEntrada">Hora que o colaborador entrou (Turno base: 08:00 às 17:00)</label>
-            <input id="absHoraEntrada" type="time" value="08:30" />
-          </div>
-
-          <div id="blocoHorasAtestado" class="oculto">
-            <label for="absHorasAtestado">Horas de atestado / ausência (Padrão dia cheio = 8,0h)</label>
-            <input id="absHorasAtestado" type="number" step="0.25" min="0" value="8" />
-          </div>
-
-          <button type="button" class="btn btn-escuro" onclick="lancarEventoAbs()">Registrar ABS &amp; Calcular % (0–100%)</button>
-          <div id="listaAbsResumo"></div>
+          <button type="button" class="btn btn-dark" onclick="registrarAbs()">Registrar Falta / Atraso / ABS</button>
+          <div id="listaAbsCards"></div>
         </div>
 
-        <!-- 4. OCORRÊNCIAS (ADVERTÊNCIA DIRETA OU 3x RNC = ADVERTÊNCIA -> 6 MESES FORA DO PRÓ) -->
-        <div id="painelOcorrencias" class="oculto">
-          <div class="info-nuvem">
-            <strong>Regra Disciplinar do PRÓ:</strong><br/>
-            • <strong>Advertência Formal (Escrita ou Verbal)</strong>: bloqueia o PRÓ por <strong>6 meses (180 dias)</strong> imediatamente.<br/>
-            • <strong>RNC / Erro Operacional</strong>: ao acumular <strong>3 registros</strong>, converte automaticamente em <strong>Advertência</strong> e suspende o PRÓ por <strong>6 meses (180 dias)</strong>.
+        <!-- ABA 5: ADVERTÊNCIAS & ERROS (RNCs + 3x RNC = ADVERTÊNCIA + 6 MESES FORA DO PRÓ) -->
+        <div id="sec_ocorrencias" class="hidden">
+          <div class="info-box">
+            <strong>Advertências &amp; Erros (RNCs):</strong> 1 Advertência (verbal ou escrita) ou o acúmulo de <strong>3 RNCs</strong> gera bloqueio de <strong>6 meses (180 dias)</strong> no PRÓ.
           </div>
-          <label for="ocColab">Colaborador</label>
-          <select id="ocColab"></select>
-          <label for="ocTipo">Tipo de Registro</label>
-          <select id="ocTipo">
-            <option value="RNC - Erro Operacional (Conta p/ 3 = Adv.)">RNC - Erro Operacional (3 registros = Advertência)</option>
-            <option value="Advertência Verbal Formal">Advertência Verbal Formal (6 meses fora do PRÓ)</option>
-            <option value="Advertência Escrita">Advertência Escrita (6 meses fora do PRÓ)</option>
+          <div class="row-2">
+            <div>
+              <label for="ocColabSel">Colaborador</label>
+              <select id="ocColabSel"></select>
+            </div>
+            <div>
+              <label for="ocDataInp">Data</label>
+              <input id="ocDataInp" type="date" />
+            </div>
+          </div>
+
+          <label for="ocTipoSel">Tipo de Registro</label>
+          <select id="ocTipoSel">
+            <option value="RNC - Erro Operacional">RNC / Erro Operacional (3 RNCs = Advertência de 6 meses)</option>
+            <option value="Advertência Verbal">Advertência Verbal (Bloqueia PRÓ por 6 meses)</option>
+            <option value="Advertência Escrita">Advertência Escrita (Bloqueia PRÓ por 6 meses)</option>
           </select>
-          <label for="ocData">Data</label>
-          <input id="ocData" type="date" />
-          <label for="ocMotivo">Motivo / Evidência</label>
-          <input id="ocMotivo" type="text" placeholder="Descreva o ocorrido..." />
-          <button type="button" class="btn" onclick="addOcorrencia()">Registrar Ocorrência / RNC</button>
-          <div id="listaOcorrencias"></div>
+
+          <label for="ocMotivoInp">Motivo / Descrição</label>
+          <input id="ocMotivoInp" type="text" placeholder="Ex: Erro de lançamento, divergência, etc." />
+
+          <button type="button" class="btn" onclick="registrarOcorrencia()">Registrar Advertência / Erro</button>
+          <div id="listaOcorrenciasCards"></div>
         </div>
 
-        <!-- 5. FEEDBACKS / PDI -->
-        <div id="painelFeedbacks" class="oculto">
-          <label for="fbColab">Colaborador</label>
-          <select id="fbColab"></select>
-          <label for="fbTexto">Feedback / Plano (PDI)</label>
-          <input id="fbTexto" type="text" placeholder="Ex: alinhamento de ritmo e qualidade..." />
-          <button type="button" class="btn btn-escuro" onclick="addFeedback()">Salvar Feedback</button>
-          <div id="listaFeedbacks"></div>
-        </div>
-
-        <!-- 6. DESLIGAMENTOS -->
-        <div id="painelDesligamentos" class="oculto">
-          <label for="deslColab">Colaborador</label>
-          <select id="deslColab"></select>
-          <label for="deslData">Data prevista</label>
-          <input id="deslData" type="date" />
-          <label for="deslMotivo">Motivo / Observação</label>
-          <input id="deslMotivo" type="text" placeholder="Ex: Término de experiência..." />
-          <button type="button" class="btn btn-perigo" onclick="addDesligamento()">Registrar Desligamento</button>
-          <div id="listaDesligamentos"></div>
-        </div>
-
-        <!-- 7. EQUIPE -->
-        <div id="painelEquipe" class="oculto">
-          <label for="novaMat">Nova Matrícula</label>
-          <input id="novaMat" type="text" placeholder="Ex: 1005" />
-          <label for="novoNome">Nome do Colaborador</label>
-          <input id="novoNome" type="text" placeholder="Nome completo" />
-          <button type="button" class="btn" onclick="addColaborador()">Adicionar Colaborador</button>
-          <div class="tabela-wrap">
-            <table>
-              <thead><tr><th>Mat.</th><th>Nome</th><th>Status</th></tr></thead>
-              <tbody id="listaEquipe"></tbody>
-            </table>
+        <!-- ABA 6: FEEDBACKS -->
+        <div id="sec_feedbacks" class="hidden">
+          <div class="info-box">
+            <strong>Feedbacks &amp; Acompanhamento:</strong> Registre feedbacks individuais, alinhamentos de meta e planos de melhoria por colaborador.
           </div>
-        </div>
-
-        <!-- 8. VINCULAR 2 PLANILHAS GOOGLE -->
-        <div id="painelNuvem" class="oculto">
-          <div class="info-nuvem">
-            <strong>Estrutura das 2 Planilhas no Google Sheets:</strong><br/>
-            1. <strong>Planilha 1 — Matriz Nuvem (Lançamentos Brutos):</strong> recebe os lançamentos do dia/mês (aba <code>Base_Nuvem</code>). Use <strong>Backup &amp; Limpar Base Nuvem</strong> quando quiser arquivar e zerar a base local.<br/>
-            2. <strong>Planilha 2 — Produtividade &amp; PRÓ:</strong> concentra os cálculos e fechamentos mensais (<code>PRO</code>, <code>ABS_Horas</code>, <code>Ocorrencias_6M</code>, <code>Feedbacks</code>, <code>Desligamentos</code>, <code>Equipe</code>).
+          <div class="row-2">
+            <div>
+              <label for="fbColabSel">Colaborador</label>
+              <select id="fbColabSel"></select>
+            </div>
+            <div>
+              <label for="fbDataInp">Data</label>
+              <input id="fbDataInp" type="date" />
+            </div>
           </div>
 
-          <label for="urlWebAppNuvem">URL do Web App — Planilha 1: Matriz Nuvem</label>
-          <input id="urlWebAppNuvem" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <label for="fbTextoInp">Feedback / Observação</label>
+          <input id="fbTextoInp" type="text" placeholder="Ex: Ótima evolução na produtividade e atenção aos detalhes..." />
 
-          <label for="urlWebAppPro">URL do Web App — Planilha 2: Produtividade &amp; PRÓ</label>
-          <input id="urlWebAppPro" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button type="button" class="btn btn-dark" onclick="registrarFeedback()">Salvar Feedback</button>
+          <div id="listaFeedbacksCards"></div>
+        </div>
+
+        <!-- ABA 7: DESLIGAMENTOS -->
+        <div id="sec_desligamentos" class="hidden">
+          <div class="info-box">
+            <strong>Desligamentos:</strong> Registre desligamentos ou inative o colaborador na equipe.
+          </div>
+          <div class="row-2">
+            <div>
+              <label for="deslColabSel">Colaborador</label>
+              <select id="deslColabSel"></select>
+            </div>
+            <div>
+              <label for="deslDataInp">Data</label>
+              <input id="deslDataInp" type="date" />
+            </div>
+          </div>
+
+          <label for="deslMotivoInp">Motivo / Observação</label>
+          <input id="deslMotivoInp" type="text" placeholder="Ex: Pedido de desligamento, término de contrato..." />
+
+          <button type="button" class="btn btn-red" onclick="registrarDesligamento()">Registrar Desligamento</button>
+          <div id="listaDesligamentosCards"></div>
+        </div>
+
+        <!-- ABA 8: 2 PLANILHAS / NUVEM -->
+        <div id="sec_planilhas" class="hidden">
+          <div class="info-box">
+            <strong>Integração com as 2 Planilhas (Google Sheets):</strong><br/>
+            1. <strong>Matriz Nuvem (Lançamentos GPO) V2</strong>: recebe os lançamentos diários.<br/>
+            2. <strong>Produtividade e PRO V2</strong>: recebe fechamentos, ABS, ocorrências, feedbacks e desligamentos.
+          </div>
+
+          <label for="cfgUrlNuvem">URL Web App — Planilha 1: Matriz Nuvem</label>
+          <input id="cfgUrlNuvem" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+
+          <label for="cfgUrlPro">URL Web App — Planilha 2: Produtividade &amp; PRÓ</label>
+          <input id="cfgUrlPro" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="btn btn-peq" onclick="salvarConfigNuvem()">Salvar URLs das 2 Planilhas</button>
-            <button type="button" class="btn btn-peq btn-escuro" onclick="enviarConsolidadoMatriz()">Enviar Fechamento do Mês p/ Produtividade &amp; PRÓ</button>
-            <button type="button" class="btn btn-peq btn-perigo" onclick="backupELimparBaseNuvem()">Backup &amp; Limpar Base Nuvem</button>
+            <button type="button" class="btn btn-sm" onclick="salvarUrlsPlanilhas()">Salvar URLs</button>
+            <button type="button" class="btn btn-sm btn-dark" onclick="enviarFechamentoPro()">Enviar Fechamento p/ Planilha PRÓ</button>
           </div>
-          <div id="msgConfigNuvem" class="ok"></div>
+          <div id="msgPlanilhas" class="msg-ok"></div>
 
-          <label for="scriptAppsScript">Código Apps Script (cole em Extensões &gt; Apps Script nas 2 planilhas e publique como Web App)</label>
-          <textarea id="scriptAppsScript" readonly></textarea>
+          <label for="appsScriptCode">Código Apps Script (Extensões &gt; Apps Script &gt; Implantar como Web App)</label>
+          <textarea id="appsScriptCode" readonly></textarea>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const CHAVE = 'innovasell_gpo_matriz_abs_v5';
-    const padrao = {
+    const STORAGE_KEY = 'innovasell_gpo_completo_v6';
+    const DEFAULT_DB = {
       config: { urlNuvem: '', urlPro: '' },
       parametrosMes: {},
       gestores: [
@@ -386,8 +438,7 @@
       desligamentos: []
     };
 
-    const codigoAppsScript = `// Cole em Extensoes > Apps Script em cada planilha e publique como Web App (Acesso: Qualquer pessoa)
-function doGet(e) {
+    const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName('Base_Nuvem') || ss.getSheetByName('PRO') || ss.getSheets()[0];
   return ContentService.createTextOutput(JSON.stringify({ ok: true, linhas: Math.max(0, sh.getLastRow() - 1) }))
@@ -397,52 +448,46 @@ function doGet(e) {
 function doPost(e) {
   const body = JSON.parse(e.postData.contents || '{}');
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-
   if (body.destino === 'nuvem' && body.lancamento) {
     const sh = ss.getSheetByName('Base_Nuvem') || ss.insertSheet('Base_Nuvem');
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(['ID', 'Data', 'Matricula', 'Nome', 'Inicio', 'Fim', 'Horas', 'Atividade', 'Tipo', 'Meta', 'Qtd', 'Extra']);
-    }
+    if (sh.getLastRow() === 0) sh.appendRow(['ID', 'Data', 'Matricula', 'Nome', 'Inicio', 'Fim', 'Horas', 'Atividade', 'Tipo', 'Meta', 'Qtd', 'Extra']);
     const l = body.lancamento;
     sh.appendRow([l.id, l.data, l.matricula, l.nome, l.ini, l.fim, l.horas, l.atividade, l.tipo, l.meta, l.qtd, l.extra ? 'SIM' : 'NAO']);
   }
-
   if (body.destino === 'pro' && body.registroPro) {
     const aba = body.aba || 'PRO';
     const sh = ss.getSheetByName(aba) || ss.insertSheet(aba);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(['ID', 'Mes_Ref', 'Categoria', 'Data', 'Matricula', 'Nome', 'Horas_Prev', 'Horas_Prod', 'ABS', 'Produtividade', 'Ocorrencias', 'Status_PRO', 'Premio', 'Detalhe']);
-    }
+    if (sh.getLastRow() === 0) sh.appendRow(['ID', 'Mes_Ref', 'Categoria', 'Data', 'Matricula', 'Nome', 'Horas_Prev', 'Horas_Prod', 'ABS', 'Produtividade', 'Ocorrencias', 'Status_PRO', 'Premio', 'Detalhe']);
     const r = body.registroPro;
     sh.appendRow([r.id, r.mes || '', r.categoria || '', r.data || '', r.matricula || '', r.nome || '', r.horasPrev || '', r.horasProd || '', r.abs || '', r.produtividade || '', r.ocorrencias || '', r.statusPro || '', r.premio || '', r.detalhe || '']);
   }
-
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }`;
 
-    let db = carregar();
-    let usuario = null;
-    let abaGestorAtual = 'rastreio';
+    let db = loadDb();
+    let currentUser = null;
+    let currentGestorTab = 'lancamentos';
+    let editingMatOriginal = null;
 
-    function carregar() {
+    function loadDb() {
       try {
-        const s = localStorage.getItem(CHAVE);
-        if (!s) return JSON.parse(JSON.stringify(padrao));
-        const parsed = JSON.parse(s);
-        return Object.assign({}, JSON.parse(JSON.stringify(padrao)), parsed, {
-          config: Object.assign({}, padrao.config, parsed.config || {}),
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DB));
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DB)), parsed, {
+          config: Object.assign({}, DEFAULT_DB.config, parsed.config || {}),
           parametrosMes: Object.assign({}, parsed.parametrosMes || {})
         });
       } catch (e) {
-        return JSON.parse(JSON.stringify(padrao));
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
       }
     }
 
-    function salvar() {
-      try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch (e) {}
+    function saveDb() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
     }
 
-    async function enviarParaNuvem(destino, payload) {
+    async function postWebhook(destino, payload) {
       const url = destino === 'nuvem' ? (db.config.urlNuvem || '').trim() : (db.config.urlPro || '').trim();
       if (!url) return false;
       try {
@@ -453,197 +498,174 @@ function doPost(e) {
           body: JSON.stringify(Object.assign({ destino }, payload))
         });
         return true;
-      } catch (err) {
+      } catch (e) {
         return false;
       }
     }
 
-    function hoje() {
+    function todayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function mesAtual() {
-      return hoje().slice(0, 7);
+    function currentMonth() {
+      return todayISO().slice(0, 7);
     }
 
-    function formatarDataBR(iso) {
+    function fmtDateBR(iso) {
       if (!iso || !iso.includes('-')) return iso || '';
       const [y, m, d] = iso.split('-');
       return `${d}/${m}/${y}`;
     }
 
-    function add180Dias(isoData) {
-      const [y, m, d] = isoData.split('-').map(Number);
+    function addDaysISO(iso, days) {
+      const [y, m, d] = iso.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
-      dt.setDate(dt.getDate() + 180);
+      dt.setDate(dt.getDate() + days);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
-    function getParamMes(mes) {
-      const chaveMes = (!mes || mes === 'TODOS') ? mesAtual() : mes;
-      return db.parametrosMes[chaveMes] || { diasUteis: 21, horasDia: 8 };
+    function getMonthParams(mes) {
+      const key = (!mes || mes === 'TODOS') ? currentMonth() : mes;
+      return db.parametrosMes[key] || { diasUteis: 21, horasDia: 8 };
     }
 
-    function atualizarBaseMesAbs() {
-      const mes = document.getElementById('filtroMes').value === 'TODOS' ? mesAtual() : document.getElementById('filtroMes').value;
-      const diasUteis = Math.max(1, Number(document.getElementById('absDiasMes').value || 21));
-      const horasDia = Math.max(1, Number(document.getElementById('absHorasDia').value || 8));
-      db.parametrosMes[mes] = { diasUteis, horasDia };
-      salvar();
-      const totalHoras = diasUteis * horasDia;
-      const limiteHoras = totalHoras * 0.025;
-      document.getElementById('resumoBaseMesAbs').textContent =
-        `Base (${mes}): ${diasUteis} dias úteis x ${horasDia.toFixed(1)}h = ${totalHoras.toFixed(1)}h no mês (Limite 2,5% = ${limiteHoras.toFixed(2)}h)`;
-      if (abaGestorAtual === 'apuracao') renderApuracao();
+    function switchLoginTab(mode) {
+      document.getElementById('loginTabOp').className = mode === 'op' ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('loginTabGe').className = mode === 'ge' ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('panelLoginOp').className = mode === 'op' ? '' : 'hidden';
+      document.getElementById('panelLoginGe').className = mode === 'ge' ? '' : 'hidden';
     }
 
-    function alternarCamposAbs() {
-      const tipo = document.getElementById('absTipo').value;
-      document.getElementById('blocoHoraEntrada').className = tipo === 'ATRASO' ? '' : 'oculto';
-      document.getElementById('blocoHorasAtestado').className = (tipo === 'ATESTADO' || tipo === 'AJUSTE_HORAS') ? '' : 'oculto';
-    }
-
-    function calcularHorasAtraso(horaEntradaStr) {
-      const [hIn, mIn] = (horaEntradaStr || '08:00').split(':').map(Number);
-      const entradaDec = hIn + mIn / 60;
-      const inicioPadrao = 8.0;
-      if (entradaDec <= inicioPadrao) return 0;
-      return Math.max(0, Number((entradaDec - inicioPadrao).toFixed(2)));
-    }
-
-    function trocarAbaLogin(tipo) {
-      document.getElementById('abaOp').className = tipo === 'op' ? 'aba ativa' : 'aba';
-      document.getElementById('abaGe').className = tipo === 'ge' ? 'aba ativa' : 'aba';
-      document.getElementById('formOp').className = tipo === 'op' ? '' : 'oculto';
-      document.getElementById('formGe').className = tipo === 'ge' ? '' : 'oculto';
-    }
-
-    function entrarOperador() {
-      const mat = document.getElementById('matInput').value.trim();
-      const achei = db.colaboradores.find(c => c.matricula === mat && c.ativo);
-      if (!achei) {
-        document.getElementById('msgOp').textContent = 'Matrícula não encontrada ou inativa.';
+    function loginOperador() {
+      const mat = document.getElementById('opMatInput').value.trim();
+      const found = db.colaboradores.find(c => c.matricula === mat && c.ativo);
+      if (!found) {
+        document.getElementById('errLoginOp').textContent = 'Matrícula não encontrada ou colaborador inativo.';
         return;
       }
-      document.getElementById('msgOp').textContent = '';
-      usuario = { tipo: 'op', dados: achei };
-      atualizarTela();
+      document.getElementById('errLoginOp').textContent = '';
+      currentUser = { tipo: 'op', dados: found };
+      renderApp();
     }
 
-    function entrarGestor() {
-      const nome = document.getElementById('gestorNome').value.trim().toLowerCase();
-      const senha = document.getElementById('gestorSenha').value;
-      const achei = db.gestores.find(g => g.nome.toLowerCase() === nome && g.senha === senha);
-      if (!achei) {
-        document.getElementById('msgGe').textContent = 'Nome ou senha incorretos.';
+    function loginGestor() {
+      const nome = document.getElementById('geNomeInput').value.trim().toLowerCase();
+      const senha = document.getElementById('geSenhaInput').value;
+      const found = db.gestores.find(g => g.nome.toLowerCase() === nome && g.senha === senha);
+      if (!found) {
+        document.getElementById('errLoginGe').textContent = 'Gestor ou senha inválidos.';
         return;
       }
-      document.getElementById('msgGe').textContent = '';
-      usuario = { tipo: 'ge', dados: achei };
-      atualizarTela();
+      document.getElementById('errLoginGe').textContent = '';
+      currentUser = { tipo: 'ge', dados: found };
+      renderApp();
     }
 
-    function sair() {
-      usuario = null;
-      document.getElementById('matInput').value = '';
-      document.getElementById('gestorSenha').value = '';
-      atualizarTela();
+    function logoutUser() {
+      currentUser = null;
+      document.getElementById('opMatInput').value = '';
+      document.getElementById('geSenhaInput').value = '';
+      renderApp();
     }
 
-    function avaliarSituacaoDisciplinar(mat) {
-      const agora = hoje();
+    function getDisciplina(mat) {
+      const hoje = todayISO();
       const lista = db.ocorrencias.filter(o => o.matricula === mat);
-      const bloqueioAtivo = lista.find(o => o.geraBloqueio && o.ate >= agora);
+      const bloqueio = lista.find(o => o.geraBloqueio && o.ate >= hoje);
       const rncs = lista.filter(o => !o.geraBloqueio);
       return {
-        bloqueado: Boolean(bloqueioAtivo),
-        ate: bloqueioAtivo ? bloqueioAtivo.ate : '',
-        motivoBloqueio: bloqueioAtivo ? bloqueioAtivo.tipo : '',
+        bloqueado: Boolean(bloqueio),
+        ate: bloqueio ? bloqueio.ate : '',
+        motivo: bloqueio ? bloqueio.tipo : '',
         qtdRnc: rncs.length
       };
     }
 
-    function popularMeses() {
-      const meses = new Set([mesAtual()]);
-      db.lancamentos.forEach(l => { if (l.data && l.data.length >= 7) meses.add(l.data.slice(0, 7)); });
-      db.eventosAbs.forEach(a => { if (a.data && a.data.length >= 7) meses.add(a.data.slice(0, 7)); });
-      db.ocorrencias.forEach(o => { if (o.data && o.data.length >= 7) meses.add(o.data.slice(0, 7)); });
-      db.feedbacks.forEach(f => { if (f.data && f.data.length >= 7) meses.add(f.data.slice(0, 7)); });
-      db.desligamentos.forEach(d => { if (d.data && d.data.length >= 7) meses.add(d.data.slice(0, 7)); });
+    function populateMonthFilter() {
+      const setMeses = new Set([currentMonth()]);
+      db.lancamentos.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
+      db.eventosAbs.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
+      db.ocorrencias.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
+      db.feedbacks.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
+      db.desligamentos.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
 
-      const ordenados = Array.from(meses).sort().reverse();
-      const sel = document.getElementById('filtroMes');
-      const anterior = sel.value;
+      const ordenados = Array.from(setMeses).sort().reverse();
+      const sel = document.getElementById('filterMes');
+      const prev = sel.value;
       sel.innerHTML = ordenados.map(m => `<option value="${m}">${m}</option>`).join('') + `<option value="TODOS">Todos os meses</option>`;
-      if (anterior && Array.from(sel.options).some(o => o.value === anterior)) sel.value = anterior;
-      else sel.value = mesAtual();
+      sel.value = (prev && Array.from(sel.options).some(o => o.value === prev)) ? prev : currentMonth();
     }
 
-    function atualizarTela() {
-      const topo = document.getElementById('areaUsuario');
-      document.getElementById('telaLogin').className = usuario ? 'oculto' : '';
-      document.getElementById('telaOperador').className = usuario && usuario.tipo === 'op' ? '' : 'oculto';
-      document.getElementById('telaGestor').className = usuario && usuario.tipo === 'ge' ? '' : 'oculto';
+    function populateColabSelectors() {
+      const opts = db.colaboradores.map(c => `<option value="${c.matricula}">${c.matricula} - ${c.nome}${c.ativo ? '' : ' (Inativo)'}</option>`).join('');
+      const prevFiltro = document.getElementById('filterColab').value;
+      document.getElementById('filterColab').innerHTML = `<option value="TODOS">Todos os colaboradores</option>` + opts;
+      if (prevFiltro && Array.from(document.getElementById('filterColab').options).some(o => o.value === prevFiltro)) {
+        document.getElementById('filterColab').value = prevFiltro;
+      }
+      ['absColabSel', 'ocColabSel', 'fbColabSel', 'deslColabSel'].forEach(id => {
+        const el = document.getElementById(id);
+        const oldVal = el.value;
+        el.innerHTML = opts;
+        if (oldVal && Array.from(el.options).some(o => o.value === oldVal)) el.value = oldVal;
+      });
+    }
 
-      if (!usuario) {
-        topo.innerHTML = '';
+    function renderApp() {
+      const topArea = document.getElementById('topUserArea');
+      document.getElementById('viewLogin').className = currentUser ? 'hidden' : '';
+      document.getElementById('viewOperador').className = currentUser && currentUser.tipo === 'op' ? '' : 'hidden';
+      document.getElementById('viewGestor').className = currentUser && currentUser.tipo === 'ge' ? '' : 'hidden';
+
+      if (!currentUser) {
+        topArea.innerHTML = '';
         return;
       }
 
-      topo.innerHTML = `<span style="font-size:12px;">${usuario.dados.nome}</span> <button type="button" class="btn btn-peq btn-perigo" onclick="sair()">Sair</button>`;
+      topArea.innerHTML = `<span>${currentUser.dados.nome}</span><button type="button" class="btn-sair" onclick="logoutUser()">Sair</button>`;
 
-      if (usuario.tipo === 'op') {
-        document.getElementById('msgSyncOp').textContent = '';
-        document.getElementById('opFaixaDia').textContent = `Lançamentos de hoje (${formatarDataBR(hoje())}) — apenas o dia`;
-        document.getElementById('opAtividade').innerHTML = db.atividades.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
-        ajustarQtd();
-        const disc = avaliarSituacaoDisciplinar(usuario.dados.matricula);
-        const av = document.getElementById('opAvisoOc');
+      if (currentUser.tipo === 'op') {
+        document.getElementById('opTodayBanner').textContent = `Lançamentos de hoje (${fmtDateBR(todayISO())}) — apenas o dia`;
+        document.getElementById('opAtivSelect').innerHTML = db.atividades.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
+        toggleOpQtd();
+
+        const disc = getDisciplina(currentUser.dados.matricula);
+        const alertBox = document.getElementById('opDiscAlert');
         if (disc.bloqueado) {
-          av.className = 'aviso-box';
-          av.innerHTML = `<strong>Aviso PRÓ:</strong> ${disc.motivoBloqueio}. Elegibilidade suspensa por 6 meses (até <strong>${formatarDataBR(disc.ate)}</strong>). Lançamentos diários seguem normais.`;
+          alertBox.className = 'warn-box';
+          alertBox.innerHTML = `<strong>Aviso PRÓ:</strong> ${disc.motivo}. Suspenso por 6 meses até <strong>${fmtDateBR(disc.ate)}</strong>. Lançamentos do dia seguem normais.`;
         } else if (disc.qtdRnc > 0) {
-          av.className = 'aviso-box';
-          av.innerHTML = `<strong>Atenção PRÓ:</strong> Você possui <strong>${disc.qtdRnc}/3</strong> registro(s) de RNC/erro operacional. Ao completar 3, converte em advertência com suspensão de 6 meses.`;
+          alertBox.className = 'warn-box';
+          alertBox.innerHTML = `<strong>Atenção PRÓ:</strong> Você possui <strong>${disc.qtdRnc}/3</strong> RNC(s). Ao completar 3, vira advertência com bloqueio de 6 meses.`;
         } else {
-          av.className = 'aviso-box oculto';
+          alertBox.className = 'warn-box hidden';
         }
-        renderOperadorDia();
+        renderOperadorToday();
       } else {
-        const opts = db.colaboradores.map(c => `<option value="${c.matricula}">${c.matricula} - ${c.nome}</option>`).join('');
-        document.getElementById('filtroEquipe').innerHTML = `<option value="TODOS">Todos</option>` + opts;
-        document.getElementById('absColab').innerHTML = opts;
-        document.getElementById('ocColab').innerHTML = opts;
-        document.getElementById('fbColab').innerHTML = opts;
-        document.getElementById('deslColab').innerHTML = opts;
-        document.getElementById('absDataEvento').value = hoje();
-        document.getElementById('ocData').value = hoje();
-        document.getElementById('deslData').value = hoje();
-        document.getElementById('urlWebAppNuvem').value = db.config.urlNuvem || '';
-        document.getElementById('urlWebAppPro').value = db.config.urlPro || '';
-        document.getElementById('scriptAppsScript').value = codigoAppsScript;
-        popularMeses();
-        const p = getParamMes(document.getElementById('filtroMes').value);
-        document.getElementById('absDiasMes').value = p.diasUteis;
-        document.getElementById('absHorasDia').value = p.horasDia;
-        atualizarBaseMesAbs();
-        alternarCamposAbs();
-        trocarAbaGestor(abaGestorAtual);
+        populateMonthFilter();
+        populateColabSelectors();
+        document.getElementById('absDataInp').value = document.getElementById('absDataInp').value || todayISO();
+        document.getElementById('ocDataInp').value = document.getElementById('ocDataInp').value || todayISO();
+        document.getElementById('fbDataInp').value = document.getElementById('fbDataInp').value || todayISO();
+        document.getElementById('deslDataInp').value = document.getElementById('deslDataInp').value || todayISO();
+        document.getElementById('cfgUrlNuvem').value = db.config.urlNuvem || '';
+        document.getElementById('cfgUrlPro').value = db.config.urlPro || '';
+        document.getElementById('appsScriptCode').value = APPS_SCRIPT_TEMPLATE;
+        switchGestorTab(currentGestorTab);
       }
     }
 
-    function ajustarQtd() {
-      const id = document.getElementById('opAtividade').value;
-      const at = db.atividades.find(a => a.id === id);
-      const inp = document.getElementById('opQtd');
+    function toggleOpQtd() {
+      const at = db.atividades.find(a => a.id === document.getElementById('opAtivSelect').value);
+      const inp = document.getElementById('opQtdInput');
       inp.disabled = !at || at.tipo !== 'produtiva';
       if (inp.disabled) inp.value = '';
     }
 
-    function calcHoras(ini, fim) {
-      const [h1, m1] = ini.split(':').map(Number);
-      const [h2, m2] = fim.split(':').map(Number);
+    function calcHoursInterval(ini, fim) {
+      const [h1, m1] = (ini || '08:00').split(':').map(Number);
+      const [h2, m2] = (fim || '08:00').split(':').map(Number);
       const t1 = h1 + m1 / 60;
       const t2 = h2 + m2 / 60;
       if (t2 <= t1) return 0;
@@ -652,20 +674,20 @@ function doPost(e) {
       return Math.max(0, Number(diff.toFixed(2)));
     }
 
-    async function salvarAtividade() {
-      const data = hoje();
-      const ini = document.getElementById('opInicio').value;
-      const fim = document.getElementById('opFim').value;
-      const atId = document.getElementById('opAtividade').value;
-      const qtd = Number(document.getElementById('opQtd').value || 0);
-      const extra = document.getElementById('opExtraCheck').checked;
-      const horas = calcHoras(ini, fim);
+    async function lancarHojeOperador() {
+      const data = todayISO();
+      const ini = document.getElementById('opHoraIni').value;
+      const fim = document.getElementById('opHoraFim').value;
+      const at = db.atividades.find(a => a.id === document.getElementById('opAtivSelect').value);
+      const qtd = Number(document.getElementById('opQtdInput').value || 0);
+      const extra = document.getElementById('opExtraChk').checked;
+      const horas = calcHoursInterval(ini, fim);
       if (horas <= 0) return alert('Verifique os horários de início e fim.');
-      const at = db.atividades.find(a => a.id === atId);
-      const lanc = {
+
+      const item = {
         id: String(Date.now()),
-        matricula: usuario.dados.matricula,
-        nome: usuario.dados.nome,
+        matricula: currentUser.dados.matricula,
+        nome: currentUser.dados.nome,
         data, ini, fim, horas,
         atividade: at.nome,
         tipo: at.tipo,
@@ -673,21 +695,21 @@ function doPost(e) {
         qtd: at.tipo === 'produtiva' ? qtd : 0,
         extra
       };
-      db.lancamentos.unshift(lanc);
-      salvar();
-      const enviado = await enviarParaNuvem('nuvem', { lancamento: lanc });
-      document.getElementById('msgSyncOp').textContent = enviado
+      db.lancamentos.unshift(item);
+      saveDb();
+      const sent = await postWebhook('nuvem', { lancamento: item });
+      document.getElementById('opStatusMsg').textContent = sent
         ? 'Lançamento salvo e enviado para a Matriz Nuvem.'
-        : 'Lançamento salvo localmente na sessão do navegador (exporte no fim do dia para a Matriz Nuvem).';
-      document.getElementById('opQtd').value = '';
-      renderOperadorDia();
+        : 'Lançamento salvo com sucesso (use Ctrl+V / CSV no fim do dia para a Matriz Nuvem).';
+      document.getElementById('opQtdInput').value = '';
+      renderOperadorToday();
     }
 
-    function renderOperadorDia() {
-      const diaAtual = hoje();
-      const meusHoje = db.lancamentos.filter(l => l.matricula === usuario.dados.matricula && l.data === diaAtual);
+    function renderOperadorToday() {
+      const hoje = todayISO();
+      const meus = db.lancamentos.filter(l => l.matricula === currentUser.dados.matricula && l.data === hoje);
       let hProd = 0, hEsp = 0, hNeu = 0, hExt = 0;
-      meusHoje.forEach(l => {
+      meus.forEach(l => {
         if (l.extra) { hExt += l.horas; return; }
         if (l.tipo === 'produtiva') {
           hProd += l.horas;
@@ -697,185 +719,217 @@ function doPost(e) {
         }
       });
       const pct = hProd > 0 ? (hEsp / hProd) * 100 : 0;
-      document.getElementById('opHoras').textContent = hProd.toFixed(2).replace('.', ',') + 'h';
-      document.getElementById('opProd').textContent = pct.toFixed(1).replace('.', ',') + '%';
-      document.getElementById('opNeutras').textContent = hNeu.toFixed(2).replace('.', ',') + 'h';
-      document.getElementById('opExtra').textContent = hExt.toFixed(2).replace('.', ',') + 'h';
+      document.getElementById('opSumHoras').textContent = hProd.toFixed(2).replace('.', ',') + 'h';
+      document.getElementById('opSumProd').textContent = pct.toFixed(1).replace('.', ',') + '%';
+      document.getElementById('opSumNeutras').textContent = hNeu.toFixed(2).replace('.', ',') + 'h';
+      document.getElementById('opSumExtra').textContent = hExt.toFixed(2).replace('.', ',') + 'h';
 
-      document.getElementById('opLista').innerHTML = meusHoje.map(l => {
+      document.getElementById('opTodayRows').innerHTML = meus.map(l => {
         const p = (l.tipo === 'produtiva' && l.meta > 0) ? ((l.qtd / (l.horas * l.meta)) * 100).toFixed(0) + '%' : l.tipo;
         return `<tr><td>${l.ini}-${l.fim}</td><td>${l.horas.toFixed(2)}h</td><td>${l.atividade}</td><td>${l.tipo === 'produtiva' ? l.qtd : '-'}</td><td>${p}</td></tr>`;
       }).join('');
     }
 
-    function trocarAbaGestor(aba) {
-      abaGestorAtual = aba;
-      const abas = ['rastreio', 'apuracao', 'abs', 'ocorrencias', 'feedbacks', 'desligamentos', 'equipe', 'nuvem'];
-      abas.forEach(a => {
-        const idBotao = 'aba' + a.charAt(0).toUpperCase() + a.slice(1);
-        const idPainel = 'painel' + a.charAt(0).toUpperCase() + a.slice(1);
-        document.getElementById(idBotao).className = aba === a ? 'aba ativa' : 'aba';
-        document.getElementById(idPainel).className = aba === a ? '' : 'oculto';
+    function switchGestorTab(tab) {
+      currentGestorTab = tab;
+      const tabs = ['lancamentos', 'apuracao', 'equipe', 'abs', 'ocorrencias', 'feedbacks', 'desligamentos', 'planilhas'];
+      tabs.forEach(t => {
+        document.getElementById('tab_' + t).className = tab === t ? 'tab-btn active' : 'tab-btn';
+        document.getElementById('sec_' + t).className = tab === t ? '' : 'hidden';
       });
-      document.getElementById('barraFiltrosGestor').style.display = aba === 'nuvem' ? 'none' : 'grid';
-      atualizarVisaoGestor();
+      document.getElementById('gestorFilters').style.display = tab === 'planilhas' ? 'none' : 'grid';
+      refreshGestorView();
     }
 
-    function atualizarVisaoGestor() {
-      const p = getParamMes(document.getElementById('filtroMes').value);
-      document.getElementById('absDiasMes').value = p.diasUteis;
-      document.getElementById('absHorasDia').value = p.horasDia;
-      atualizarBaseMesAbs();
-
-      if (abaGestorAtual === 'rastreio') renderRastreio();
-      if (abaGestorAtual === 'apuracao') renderApuracao();
-      if (abaGestorAtual === 'abs') renderAbs();
-      if (abaGestorAtual === 'ocorrencias') renderOcorrencias();
-      if (abaGestorAtual === 'feedbacks') renderFeedbacks();
-      if (abaGestorAtual === 'desligamentos') renderDesligamentos();
-      if (abaGestorAtual === 'equipe') renderEquipe();
-    }
-
-    function filtraPorMes(item) {
-      const mes = document.getElementById('filtroMes').value;
+    function matchMonth(item) {
+      const mes = document.getElementById('filterMes').value;
       if (!mes || mes === 'TODOS') return true;
       return item.data && item.data.startsWith(mes);
     }
 
-    function getLancamentosFiltrados() {
-      const f = document.getElementById('filtroEquipe').value;
-      return db.lancamentos.filter(l => filtraPorMes(l) && (f === 'TODOS' || l.matricula === f));
+    function matchColab(item) {
+      const mat = document.getElementById('filterColab').value;
+      if (!mat || mat === 'TODOS') return true;
+      return item.matricula === mat;
     }
 
-    function renderRastreio() {
-      const lista = getLancamentosFiltrados();
-      document.getElementById('resumoRastreioCount').textContent = `${lista.length} lançamento(s) no filtro atual.`;
-      document.getElementById('listaRastreio').innerHTML = lista.map(l =>
-        `<tr><td>${formatarDataBR(l.data)}</td><td>${l.matricula}</td><td>${l.nome}</td><td>${l.ini}-${l.fim}</td><td>${l.horas.toFixed(2)}h</td><td>${l.atividade}</td><td>${l.qtd}</td><td><button type="button" class="btn btn-peq btn-perigo" onclick="apagarLanc('${l.id}')">X</button></td></tr>`
+    function refreshGestorView() {
+      const mes = document.getElementById('filterMes').value;
+      const p = getMonthParams(mes);
+      document.getElementById('absDiasUteis').value = p.diasUteis;
+      document.getElementById('absHorasDia').value = p.horasDia;
+      const totalH = p.diasUteis * p.horasDia;
+      document.getElementById('absBaseResumo').textContent =
+        `Base (${mes === 'TODOS' ? currentMonth() : mes}): ${p.diasUteis} dias úteis x ${p.horasDia.toFixed(1)}h = ${totalH.toFixed(1)}h (Limite 2,5% = ${(totalH * 0.025).toFixed(2)}h)`;
+
+      if (currentGestorTab === 'lancamentos') renderLancamentos();
+      if (currentGestorTab === 'apuracao') renderApuracao();
+      if (currentGestorTab === 'equipe') renderEquipe();
+      if (currentGestorTab === 'abs') renderAbs();
+      if (currentGestorTab === 'ocorrencias') renderOcorrencias();
+      if (currentGestorTab === 'feedbacks') renderFeedbacks();
+      if (currentGestorTab === 'desligamentos') renderDesligamentos();
+    }
+
+    function getFilteredLancamentos() {
+      return db.lancamentos.filter(l => matchMonth(l) && matchColab(l));
+    }
+
+    function renderLancamentos() {
+      const lista = getFilteredLancamentos();
+      document.getElementById('lancCountLabel').textContent = `${lista.length} lançamento(s) encontrado(s)`;
+      document.getElementById('tbodyLancamentos').innerHTML = lista.map(l =>
+        `<tr><td>${fmtDateBR(l.data)}</td><td>${l.matricula}</td><td>${l.nome}</td><td>${l.ini}-${l.fim}</td><td>${l.horas.toFixed(2)}h</td><td>${l.atividade}</td><td>${l.qtd}</td><td><button type="button" class="btn btn-sm btn-red" onclick="deleteLanc('${l.id}')">Excluir</button></td></tr>`
       ).join('');
     }
 
-    function copiarRelatorioBaseNuvem() {
-      const lista = getLancamentosFiltrados();
-      if (!lista.length) return alert('Não há lançamentos no filtro atual para copiar.');
+    function deleteLanc(id) {
+      db.lancamentos = db.lancamentos.filter(l => l.id !== id);
+      saveDb();
+      populateMonthFilter();
+      renderLancamentos();
+    }
+
+    function copiarBaseNuvem() {
+      const lista = getFilteredLancamentos();
+      if (!lista.length) return alert('Sem lançamentos no filtro atual.');
       const cab = 'Data	Matricula	Nome	Inicio	Fim	Horas	Atividade	Tipo	Meta	Qtd	Extra';
-      const lin = lista.map(l => `${formatarDataBR(l.data)}	${l.matricula}	${l.nome}	${l.ini}	${l.fim}	${l.horas.toFixed(2).replace('.', ',')}	${l.atividade}	${l.tipo}	${l.meta}	${l.qtd}	${l.extra ? 'SIM' : 'NAO'}`);
-      const txt = [cab].concat(lin).join('
-');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      }
-      document.getElementById('msgRastreio').textContent = `Relatório copiado (${lista.length} linhas). Use Ctrl+V na planilha/aba Base Nuvem.`;
+      const lin = lista.map(l => `${fmtDateBR(l.data)}	${l.matricula}	${l.nome}	${l.ini}	${l.fim}	${l.horas.toFixed(2).replace('.', ',')}	${l.atividade}	${l.tipo}	${l.meta}	${l.qtd}	${l.extra ? 'SIM' : 'NAO'}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText([cab].concat(lin).join('
+')).catch(() => {});
+      document.getElementById('msgLancamentos').textContent = `Copiado (${lista.length} linhas). Use Ctrl+V na planilha Matriz Nuvem.`;
     }
 
     function baixarCsvBaseNuvem() {
-      const lista = getLancamentosFiltrados();
-      if (!lista.length) return alert('Não há lançamentos no filtro atual para exportar.');
+      const lista = getFilteredLancamentos();
+      if (!lista.length) return alert('Sem lançamentos no filtro atual.');
       const cab = 'Data;Matricula;Nome;Inicio;Fim;Horas;Atividade;Tipo;Meta;Qtd;Extra
 ';
-      const lin = lista.map(l => `${formatarDataBR(l.data)};${l.matricula};${l.nome};${l.ini};${l.fim};${l.horas.toFixed(2)};${l.atividade};${l.tipo};${l.meta};${l.qtd};${l.extra ? 'SIM' : 'NAO'}`).join('
+      const lin = lista.map(l => `${fmtDateBR(l.data)};${l.matricula};${l.nome};${l.ini};${l.fim};${l.horas.toFixed(2)};${l.atividade};${l.tipo};${l.meta};${l.qtd};${l.extra ? 'SIM' : 'NAO'}`).join('
 ');
       const blob = new Blob([cab + lin], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `base-nuvem-${document.getElementById('filtroMes').value}-${hoje()}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = `matriz-nuvem-${todayISO()}.csv`;
       a.click();
-      document.getElementById('msgRastreio').textContent = 'CSV da Base Nuvem baixado para arquivamento.';
+      document.getElementById('msgLancamentos').textContent = 'CSV da Matriz Nuvem baixado.';
     }
 
-    function apagarLanc(id) {
-      db.lancamentos = db.lancamentos.filter(l => l.id !== id);
-      salvar();
-      popularMeses();
-      renderRastreio();
+    function backupELimparBase() {
+      if (!db.lancamentos.length) return alert('A base local já está vazia.');
+      baixarCsvBaseNuvem();
+      if (confirm('Deseja limpar os lançamentos da base local após baixar o CSV?')) {
+        db.lancamentos = [];
+        saveDb();
+        populateMonthFilter();
+        renderLancamentos();
+      }
     }
 
-    async function lancarEventoAbs() {
-      const mat = document.getElementById('absColab').value;
-      const data = document.getElementById('absDataEvento').value || hoje();
-      const tipo = document.getElementById('absTipo').value;
-      const horaEntrada = document.getElementById('absHoraEntrada').value || '08:00';
-      const horasInf = Number(document.getElementById('absHorasAtestado').value || 0);
+    function salvarParametroMes() {
+      const mesSel = document.getElementById('filterMes').value;
+      const key = (!mesSel || mesSel === 'TODOS') ? currentMonth() : mesSel;
+      const diasUteis = Math.max(1, Number(document.getElementById('absDiasUteis').value || 21));
+      const horasDia = Math.max(1, Number(document.getElementById('absHorasDia').value || 8));
+      db.parametrosMes[key] = { diasUteis, horasDia };
+      saveDb();
+      refreshGestorView();
+    }
+
+    function toggleAbsInputs() {
+      const tipo = document.getElementById('absTipoSel').value;
+      document.getElementById('boxHoraEntrada').className = tipo === 'ATRASO' ? '' : 'hidden';
+      document.getElementById('boxHorasAbs').className = (tipo === 'ATESTADO' || tipo === 'AJUSTE') ? '' : 'hidden';
+    }
+
+    function calcAbsMesColab(mat, mes) {
+      const p = getMonthParams(mes);
+      const horasPrev = p.diasUteis * p.horasDia;
+      const evs = db.eventosAbs.filter(e => e.matricula === mat && (!mes || mes === 'TODOS' || (e.data && e.data.startsWith(mes))));
+      const horasAbs = evs.reduce((s, e) => s + Number(e.horasAbs || 0), 0);
+      const pctAbs = horasPrev > 0 ? Math.min(100, (horasAbs / horasPrev) * 100) : 0;
+      return { horasPrev, horasAbs, pctAbs, evs };
+    }
+
+    async function registrarAbs() {
+      const mat = document.getElementById('absColabSel').value;
+      const data = document.getElementById('absDataInp').value || todayISO();
+      const tipo = document.getElementById('absTipoSel').value;
       const colab = db.colaboradores.find(c => c.matricula === mat);
-      const param = getParamMes(data.slice(0, 7));
+      const p = getMonthParams(data.slice(0, 7));
 
-      let horasAbs = 0;
-      let detalhe = '';
+      let horasAbs = 0, detalhe = '';
       if (tipo === 'ATRASO') {
-        horasAbs = calcularHorasAtraso(horaEntrada);
-        detalhe = `Entrada ${horaEntrada} (base 08:00–17:00) = ${horasAbs.toFixed(2)}h atraso`;
+        const entrada = document.getElementById('absHoraEntrada').value || '08:00';
+        const [h, m] = entrada.split(':').map(Number);
+        horasAbs = Math.max(0, Number(((h + m / 60) - 8.0).toFixed(2)));
+        detalhe = `Atraso — Entrada ${entrada} (base 08:00–17:00) = ${horasAbs.toFixed(2)}h`;
       } else if (tipo === 'FALTA') {
-        horasAbs = param.horasDia;
-        detalhe = `Falta no dia (turno 08:00–17:00 = ${horasAbs.toFixed(2)}h)`;
+        horasAbs = p.horasDia;
+        detalhe = `Falta integral = ${horasAbs.toFixed(2)}h`;
       } else {
-        horasAbs = horasInf > 0 ? horasInf : param.horasDia;
+        horasAbs = Number(document.getElementById('absHorasQtd').value || 0);
         detalhe = `${tipo} = ${horasAbs.toFixed(2)}h`;
       }
 
-      const item = { id: String(Date.now()), matricula: mat, nome: colab.nome, data, tipo, horasAbs, detalhe };
+      const item = { id: String(Date.now()), matricula: mat, nome: colab ? colab.nome : mat, data, tipo, horasAbs, detalhe };
       db.eventosAbs.unshift(item);
-      salvar();
-      await enviarParaNuvem('pro', { aba: 'ABS_Horas', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: `ABS_${tipo}`, data, matricula: mat, nome: colab.nome, abs: `${horasAbs.toFixed(2)}h`, detalhe } });
-      popularMeses();
+      saveDb();
+      await postWebhook('pro', { aba: 'ABS_Horas', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: 'ABS', data, matricula: mat, nome: item.nome, abs: `${horasAbs.toFixed(2)}h`, detalhe } });
+      populateMonthFilter();
       renderAbs();
-      if (abaGestorAtual === 'apuracao') renderApuracao();
     }
 
-    function calcularAbsColaboradorMes(mat, mesSelecionado) {
-      const param = getParamMes(mesSelecionado);
-      const horasMes = param.diasUteis * param.horasDia;
-      const eventos = db.eventosAbs.filter(e => {
-        if (e.matricula !== mat) return false;
-        if (!mesSelecionado || mesSelecionado === 'TODOS') return true;
-        return e.data && e.data.startsWith(mesSelecionado);
-      });
-      const totalHorasAbs = eventos.reduce((acc, e) => acc + Number(e.horasAbs || 0), 0);
-      const pctAbs = horasMes > 0 ? Math.min(100, (totalHorasAbs / horasMes) * 100) : 0;
-      return { horasMes, totalHorasAbs, pctAbs, eventos };
+    function deleteAbs(id) {
+      db.eventosAbs = db.eventosAbs.filter(e => e.id !== id);
+      saveDb();
+      populateMonthFilter();
+      renderAbs();
     }
 
     function renderAbs() {
-      const mes = document.getElementById('filtroMes').value;
-      const lista = db.eventosAbs.filter(filtraPorMes);
-      document.getElementById('listaAbsResumo').innerHTML = lista.map(e => {
-        const calc = calcularAbsColaboradorMes(e.matricula, mes);
-        const passou25 = calc.pctAbs > 2.5;
-        return `<div class="item-lista ${passou25 ? 'item-alerta' : ''}">
-          <strong>${e.nome}</strong> (${formatarDataBR(e.data)}) — ${e.detalhe}<br/>
-          ABS acumulado no período: <strong>${calc.pctAbs.toFixed(2)}%</strong> (${calc.totalHorasAbs.toFixed(2)}h de ${calc.horasMes.toFixed(1)}h) —
-          <span class="${passou25 ? 'badge-no' : 'badge-ok'}">${passou25 ? 'ACIMA DE 2,5% (BLOQUEIA PRÓ)' : 'DENTRO DO LIMITE (≤ 2,5%)'}</span>
+      const mes = document.getElementById('filterMes').value;
+      const lista = db.eventosAbs.filter(e => matchMonth(e) && matchColab(e));
+      document.getElementById('listaAbsCards').innerHTML = lista.map(e => {
+        const calc = calcAbsMesColab(e.matricula, mes);
+        const estoura = calc.pctAbs > 2.5;
+        return `<div class="list-card ${estoura ? 'alert' : ''}">
+          <div>
+            <strong>${e.nome}</strong> (${fmtDateBR(e.data)}) — ${e.detalhe}<br/>
+            ABS no período: <strong>${calc.pctAbs.toFixed(2)}%</strong> (${calc.horasAbs.toFixed(2)}h / ${calc.horasPrev.toFixed(1)}h) —
+            <span class="${estoura ? 'badge-no' : 'badge-ok'}">${estoura ? 'ACIMA DE 2,5% (PERDE PRÓ)' : '≤ 2,5% (OK)'}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-red" onclick="deleteAbs('${e.id}')">Excluir</button>
         </div>`;
       }).join('');
     }
 
-    function resumoApuracao() {
-      const mes = document.getElementById('filtroMes').value;
-      const param = getParamMes(mes);
-      const horasPrevMes = param.diasUteis * param.horasDia;
+    function buildApuracaoRows() {
+      const mes = document.getElementById('filterMes').value;
+      const p = getMonthParams(mes);
+      const horasPrev = p.diasUteis * p.horasDia;
 
-      return db.colaboradores.filter(c => c.ativo).map(c => {
-        const regs = db.lancamentos.filter(l => l.matricula === c.matricula && !l.extra && l.tipo === 'produtiva' && filtraPorMes(l));
+      return db.colaboradores.filter(c => c.ativo && matchColab({ matricula: c.matricula })).map(c => {
+        const regs = db.lancamentos.filter(l => l.matricula === c.matricula && !l.extra && l.tipo === 'produtiva' && matchMonth(l));
         let hProd = 0, hEsp = 0;
         regs.forEach(r => { hProd += r.horas; if (r.meta > 0) hEsp += r.qtd / r.meta; });
         const pctProd = hProd > 0 ? (hEsp / hProd) * 100 : 0;
 
-        const absInfo = calcularAbsColaboradorMes(c.matricula, mes);
-        const horasLiquidasEsperadas = Math.max(0, horasPrevMes - absInfo.totalHorasAbs);
-        const bateuHoras = hProd + 0.01 >= horasLiquidasEsperadas;
+        const abs = calcAbsMesColab(c.matricula, mes);
+        const horasLiquidas = Math.max(0, horasPrev - abs.horasAbs);
+        const bateuHoras = hProd + 0.01 >= horasLiquidas;
+        const disc = getDisciplina(c.matricula);
 
-        const disc = avaliarSituacaoDisciplinar(c.matricula);
-
-        let status = 'ELEGÍVEL', premio = 150, elegivel = true;
+        let elegivel = true, status = 'ELEGÍVEL', premio = 150;
         if (disc.bloqueado) {
           elegivel = false;
-          status = `INELEGÍVEL (${disc.motivoBloqueio} até ${formatarDataBR(disc.ate)})`;
-        } else if (absInfo.pctAbs > 2.5) {
+          status = `BLOQUEADO (${disc.motivo} até ${fmtDateBR(disc.ate)})`;
+        } else if (abs.pctAbs > 2.5) {
           elegivel = false;
-          status = `INELEGÍVEL (ABS ${absInfo.pctAbs.toFixed(2)}% > 2,5%)`;
+          status = `INELEGÍVEL (ABS ${abs.pctAbs.toFixed(2)}% > 2,5%)`;
         } else if (!bateuHoras) {
           elegivel = false;
-          status = `INELEGÍVEL (Horas ${hProd.toFixed(1)}h < ${horasLiquidasEsperadas.toFixed(1)}h)`;
+          status = `INELEGÍVEL (Horas ${hProd.toFixed(1)}h < ${horasLiquidas.toFixed(1)}h)`;
         } else if (pctProd < 87) {
           elegivel = false;
           status = 'INELEGÍVEL (<87% Prod.)';
@@ -885,11 +939,11 @@ function doPost(e) {
         return {
           matricula: c.matricula,
           nome: c.nome,
-          horasPrev: horasPrevMes,
+          horasPrev,
           hProd,
-          absTexto: `${absInfo.pctAbs.toFixed(2)}% (${absInfo.totalHorasAbs.toFixed(2)}h)`,
+          absLabel: `${abs.pctAbs.toFixed(2)}% (${abs.horasAbs.toFixed(2)}h)`,
           pctProd,
-          ocTexto: disc.bloqueado ? `Bloq. até ${formatarDataBR(disc.ate)}` : `${disc.qtdRnc}/3 RNC`,
+          ocLabel: disc.bloqueado ? `6M até ${fmtDateBR(disc.ate)}` : `${disc.qtdRnc}/3 RNC`,
           status,
           elegivel,
           premio
@@ -898,214 +952,268 @@ function doPost(e) {
     }
 
     function renderApuracao() {
-      document.getElementById('listaApuracao').innerHTML = resumoApuracao().map(r =>
+      document.getElementById('tbodyApuracao').innerHTML = buildApuracaoRows().map(r =>
         `<tr>
           <td>${r.nome}</td>
           <td>${r.horasPrev.toFixed(1)}h</td>
           <td>${r.hProd.toFixed(2)}h</td>
-          <td>${r.absTexto}</td>
+          <td>${r.absLabel}</td>
           <td><strong>${r.pctProd.toFixed(1)}%</strong></td>
-          <td>${r.ocTexto}</td>
+          <td>${r.ocLabel}</td>
           <td><span class="${r.elegivel ? 'badge-ok' : 'badge-no'}">${r.status}</span></td>
           <td><strong>R$ ${r.premio}</strong></td>
         </tr>`
       ).join('');
     }
 
-    function copiarSheets() {
+    function copiarApuracaoPro() {
+      const rows = buildApuracaoRows();
+      if (!rows.length) return alert('Sem dados para copiar.');
       const cab = 'Colaborador	Horas_Prev	Horas_Prod	ABS	Produtividade	Ocorrencias	Status_PRO	Premio';
-      const lin = resumoApuracao().map(r => `${r.nome}	${r.horasPrev.toFixed(1).replace('.', ',')}	${r.hProd.toFixed(2).replace('.', ',')}	${r.absTexto}	${r.pctProd.toFixed(1).replace('.', ',')}%	${r.ocTexto}	${r.status}	${r.premio}`);
-      const txt = [cab].concat(lin).join('
-');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      }
-      document.getElementById('msgApuracao').textContent = 'Tabela consolidada copiada. Use Ctrl+V na planilha Produtividade & PRÓ.';
+      const lin = rows.map(r => `${r.nome}	${r.horasPrev.toFixed(1).replace('.', ',')}	${r.hProd.toFixed(2).replace('.', ',')}	${r.absLabel}	${r.pctProd.toFixed(1).replace('.', ',')}%	${r.ocLabel}	${r.status}	${r.premio}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText([cab].concat(lin).join('
+')).catch(() => {});
+      document.getElementById('msgApuracao').textContent = 'Apuração copiada. Use Ctrl+V na planilha Produtividade e PRO V2.';
     }
 
-    function baixarCSV() {
+    function baixarCsvApuracaoPro() {
+      const rows = buildApuracaoRows();
+      if (!rows.length) return alert('Sem dados para exportar.');
       const cab = 'Matricula;Colaborador;Horas_Prev;Horas_Prod;ABS;Produtividade;Ocorrencias;Status_PRO;Premio
 ';
-      const lin = resumoApuracao().map(r => `${r.matricula};${r.nome};${r.horasPrev};${r.hProd.toFixed(2)};${r.absTexto};${r.pctProd.toFixed(1)}%;${r.ocTexto};${r.status};${r.premio}`).join('
+      const lin = rows.map(r => `${r.matricula};${r.nome};${r.horasPrev};${r.hProd.toFixed(2)};${r.absLabel};${r.pctProd.toFixed(1)}%;${r.ocLabel};${r.status};${r.premio}`).join('
 ');
       const blob = new Blob([cab + lin], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `produtividade-pro-${document.getElementById('filtroMes').value}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = `produtividade-pro-${document.getElementById('filterMes').value}.csv`;
       a.click();
-      document.getElementById('msgApuracao').textContent = 'CSV da planilha Produtividade & PRÓ baixado.';
+      document.getElementById('msgApuracao').textContent = 'CSV de Produtividade & PRÓ baixado.';
     }
 
-    async function addOcorrencia() {
-      const mat = document.getElementById('ocColab').value;
-      const tipo = document.getElementById('ocTipo').value;
-      const data = document.getElementById('ocData').value;
-      const motivo = document.getElementById('ocMotivo').value.trim();
-      if (!data || !motivo) return alert('Preencha data e motivo.');
+    async function registrarOcorrencia() {
+      const mat = document.getElementById('ocColabSel').value;
+      const data = document.getElementById('ocDataInp').value || todayISO();
+      const tipoBase = document.getElementById('ocTipoSel').value;
+      const motivo = document.getElementById('ocMotivoInp').value.trim();
+      if (!motivo) return alert('Informe o motivo.');
       const colab = db.colaboradores.find(c => c.matricula === mat);
-      const ehRnc = tipo.startsWith('RNC');
-      const rncsAnteriores = db.ocorrencias.filter(o => o.matricula === mat && !o.geraBloqueio).length;
+      const ehRnc = tipoBase.startsWith('RNC');
+      const rncsPrevias = db.ocorrencias.filter(o => o.matricula === mat && !o.geraBloqueio).length;
 
       let geraBloqueio = !ehRnc;
-      let tipoFinal = tipo;
-      if (ehRnc && (rncsAnteriores + 1) >= 3) {
+      let tipoFinal = tipoBase;
+      if (ehRnc && (rncsPrevias + 1) >= 3) {
         geraBloqueio = true;
         tipoFinal = 'Advertência por Acúmulo de 3 RNCs';
       }
-      const ate = geraBloqueio ? add180Dias(data) : '';
-      const item = { id: String(Date.now()), matricula: mat, nome: colab.nome, tipo: tipoFinal, data, ate, geraBloqueio, motivo };
+      const ate = geraBloqueio ? addDaysISO(data, 180) : '';
+      const item = { id: String(Date.now()), matricula: mat, nome: colab ? colab.nome : mat, data, tipo: tipoFinal, ate, geraBloqueio, motivo };
       db.ocorrencias.unshift(item);
-      salvar();
-      await enviarParaNuvem('pro', { aba: 'Ocorrencias_6M', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: geraBloqueio ? 'ADVERTENCIA_6M' : 'RNC', data, matricula: mat, nome: colab.nome, ocorrencias: tipoFinal, statusPro: geraBloqueio ? `Suspenso até ${ate}` : `${rncsAnteriores + 1}/3 RNC`, detalhe: motivo } });
-      popularMeses();
-      document.getElementById('ocMotivo').value = '';
+      saveDb();
+      await postWebhook('pro', { aba: 'Ocorrencias_6M', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: geraBloqueio ? 'ADVERTENCIA_6M' : 'RNC', data, matricula: mat, nome: item.nome, ocorrencias: tipoFinal, statusPro: geraBloqueio ? `Suspenso até ${ate}` : `${rncsPrevias + 1}/3 RNC`, detalhe: motivo } });
+      document.getElementById('ocMotivoInp').value = '';
+      populateMonthFilter();
+      renderOcorrencias();
+    }
+
+    function deleteOcorrencia(id) {
+      db.ocorrencias = db.ocorrencias.filter(o => o.id !== id);
+      saveDb();
+      populateMonthFilter();
       renderOcorrencias();
     }
 
     function renderOcorrencias() {
-      const lista = db.ocorrencias.filter(filtraPorMes);
-      document.getElementById('listaOcorrencias').innerHTML = lista.map(o =>
-        `<div class="item-lista ${o.geraBloqueio ? 'item-alerta' : ''}"><strong>${o.nome}</strong> — ${o.tipo} (${formatarDataBR(o.data)}) ${o.geraBloqueio ? `• <em>Fora do PRÓ até ${formatarDataBR(o.ate)}</em>` : ''}<div>${o.motivo}</div></div>`
+      const lista = db.ocorrencias.filter(o => matchMonth(o) && matchColab(o));
+      document.getElementById('listaOcorrenciasCards').innerHTML = lista.map(o =>
+        `<div class="list-card ${o.geraBloqueio ? 'alert' : ''}">
+          <div>
+            <strong>${o.nome}</strong> — ${o.tipo} (${fmtDateBR(o.data)})
+            ${o.geraBloqueio ? `<span class="badge-no">Fora do PRÓ até ${fmtDateBR(o.ate)}</span>` : `<span class="badge-ok">RNC</span>`}
+            <div style="margin-top:4px;">${o.motivo}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-red" onclick="deleteOcorrencia('${o.id}')">Excluir</button>
+        </div>`
       ).join('');
     }
 
-    async function addFeedback() {
-      const mat = document.getElementById('fbColab').value;
-      const texto = document.getElementById('fbTexto').value.trim();
-      if (!texto) return;
+    async function registrarFeedback() {
+      const mat = document.getElementById('fbColabSel').value;
+      const data = document.getElementById('fbDataInp').value || todayISO();
+      const texto = document.getElementById('fbTextoInp').value.trim();
+      if (!texto) return alert('Digite o feedback.');
       const colab = db.colaboradores.find(c => c.matricula === mat);
-      const item = { id: String(Date.now()), matricula: mat, nome: colab.nome, data: hoje(), texto };
+      const item = { id: String(Date.now()), matricula: mat, nome: colab ? colab.nome : mat, data, texto };
       db.feedbacks.unshift(item);
-      salvar();
-      await enviarParaNuvem('pro', { aba: 'Feedbacks', registroPro: { id: item.id, mes: item.data.slice(0, 7), categoria: 'FEEDBACK', data: item.data, matricula: mat, nome: colab.nome, detalhe: texto } });
-      popularMeses();
-      document.getElementById('fbTexto').value = '';
+      saveDb();
+      await postWebhook('pro', { aba: 'Feedbacks', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: 'FEEDBACK', data, matricula: mat, nome: item.nome, detalhe: texto } });
+      document.getElementById('fbTextoInp').value = '';
+      populateMonthFilter();
+      renderFeedbacks();
+    }
+
+    function deleteFeedback(id) {
+      db.feedbacks = db.feedbacks.filter(f => f.id !== id);
+      saveDb();
+      populateMonthFilter();
       renderFeedbacks();
     }
 
     function renderFeedbacks() {
-      const lista = db.feedbacks.filter(filtraPorMes);
-      document.getElementById('listaFeedbacks').innerHTML = lista.map(f =>
-        `<div class="item-lista"><strong>${f.nome}</strong> (${formatarDataBR(f.data)})<div>${f.texto}</div></div>`
+      const lista = db.feedbacks.filter(f => matchMonth(f) && matchColab(f));
+      document.getElementById('listaFeedbacksCards').innerHTML = lista.map(f =>
+        `<div class="list-card">
+          <div><strong>${f.nome}</strong> (${fmtDateBR(f.data)})<div style="margin-top:4px;">${f.texto}</div></div>
+          <button type="button" class="btn btn-sm btn-red" onclick="deleteFeedback('${f.id}')">Excluir</button>
+        </div>`
       ).join('');
     }
 
-    async function addDesligamento() {
-      const mat = document.getElementById('deslColab').value;
-      const data = document.getElementById('deslData').value;
-      const motivo = document.getElementById('deslMotivo').value.trim();
+    async function registrarDesligamento() {
+      const mat = document.getElementById('deslColabSel').value;
+      const data = document.getElementById('deslDataInp').value || todayISO();
+      const motivo = document.getElementById('deslMotivoInp').value.trim();
       if (!motivo) return alert('Informe o motivo.');
       const colab = db.colaboradores.find(c => c.matricula === mat);
-      const item = { id: String(Date.now()), matricula: mat, nome: colab.nome, data, motivo };
+      const item = { id: String(Date.now()), matricula: mat, nome: colab ? colab.nome : mat, data, motivo };
       db.desligamentos.unshift(item);
-      salvar();
-      await enviarParaNuvem('pro', { aba: 'Desligamentos', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: 'DESLIGAMENTO', data, matricula: mat, nome: colab.nome, detalhe: motivo } });
-      popularMeses();
-      document.getElementById('deslMotivo').value = '';
+      saveDb();
+      await postWebhook('pro', { aba: 'Desligamentos', registroPro: { id: item.id, mes: data.slice(0, 7), categoria: 'DESLIGAMENTO', data, matricula: mat, nome: item.nome, detalhe: motivo } });
+      document.getElementById('deslMotivoInp').value = '';
+      populateMonthFilter();
+      renderDesligamentos();
+    }
+
+    function deleteDesligamento(id) {
+      db.desligamentos = db.desligamentos.filter(d => d.id !== id);
+      saveDb();
+      populateMonthFilter();
       renderDesligamentos();
     }
 
     function renderDesligamentos() {
-      const lista = db.desligamentos.filter(filtraPorMes);
-      document.getElementById('listaDesligamentos').innerHTML = lista.map(d =>
-        `<div class="item-lista item-alerta" style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><strong>${d.nome}</strong> (${formatarDataBR(d.data)})<div>${d.motivo}</div></div><button type="button" class="btn btn-peq btn-perigo" onclick="alternarAtivo('${d.matricula}')">Inativar</button></div>`
+      const lista = db.desligamentos.filter(d => matchMonth(d) && matchColab(d));
+      document.getElementById('listaDesligamentosCards').innerHTML = lista.map(d =>
+        `<div class="list-card alert">
+          <div><strong>${d.nome}</strong> (${fmtDateBR(d.data)})<div style="margin-top:4px;">${d.motivo}</div></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab('${d.matricula}')">Inativar</button>
+            <button type="button" class="btn btn-sm btn-red" onclick="deleteDesligamento('${d.id}')">Excluir</button>
+          </div>
+        </div>`
       ).join('');
     }
 
-    function alternarAtivo(mat) {
-      const c = db.colaboradores.find(x => x.matricula === mat);
-      if (c) { c.ativo = !c.ativo; salvar(); renderEquipe(); renderDesligamentos(); }
+    function salvarColaboradorEquipe() {
+      const mat = document.getElementById('eqMat').value.trim();
+      const nome = document.getElementById('eqNome').value.trim();
+      if (!mat || !nome) return alert('Preencha matrícula e nome.');
+
+      if (editingMatOriginal) {
+        const idx = db.colaboradores.findIndex(c => c.matricula === editingMatOriginal);
+        if (idx >= 0) {
+          if (mat !== editingMatOriginal && db.colaboradores.some(c => c.matricula === mat)) {
+            return alert('Já existe outro colaborador com essa matrícula.');
+          }
+          db.colaboradores[idx].matricula = mat;
+          db.colaboradores[idx].nome = nome;
+          document.getElementById('msgEquipe').textContent = 'Colaborador atualizado.';
+        }
+        editingMatOriginal = null;
+      } else {
+        if (db.colaboradores.some(c => c.matricula === mat)) return alert('Matrícula já cadastrada.');
+        db.colaboradores.push({ matricula: mat, nome, ativo: true });
+        document.getElementById('msgEquipe').textContent = 'Colaborador adicionado.';
+      }
+      saveDb();
+      document.getElementById('eqMat').value = '';
+      document.getElementById('eqNome').value = '';
+      populateColabSelectors();
+      renderEquipe();
     }
 
-    async function addColaborador() {
-      const mat = document.getElementById('novaMat').value.trim();
-      const nome = document.getElementById('novoNome').value.trim();
-      if (!mat || !nome) return;
-      if (db.colaboradores.some(c => c.matricula === mat)) return alert('Matrícula já cadastrada.');
-      db.colaboradores.push({ matricula: mat, nome, ativo: true });
-      salvar();
-      await enviarParaNuvem('pro', { aba: 'Equipe', registroPro: { id: String(Date.now()), mes: mesAtual(), categoria: 'EQUIPE', data: hoje(), matricula: mat, nome, detalhe: 'Ativo' } });
-      document.getElementById('novaMat').value = '';
-      document.getElementById('novoNome').value = '';
+    function editColab(mat) {
+      const c = db.colaboradores.find(x => x.matricula === mat);
+      if (!c) return;
+      editingMatOriginal = c.matricula;
+      document.getElementById('eqMat').value = c.matricula;
+      document.getElementById('eqNome').value = c.nome;
+      document.getElementById('msgEquipe').textContent = `Editando matrícula ${c.matricula}...`;
+    }
+
+    function limparFormEquipe() {
+      editingMatOriginal = null;
+      document.getElementById('eqMat').value = '';
+      document.getElementById('eqNome').value = '';
+      document.getElementById('msgEquipe').textContent = '';
+    }
+
+    function toggleAtivoColab(mat) {
+      const c = db.colaboradores.find(x => x.matricula === mat);
+      if (c) {
+        c.ativo = !c.ativo;
+        saveDb();
+        populateColabSelectors();
+        renderEquipe();
+      }
+    }
+
+    function deleteColab(mat) {
+      if (!confirm(`Excluir colaborador matrícula ${mat}?`)) return;
+      db.colaboradores = db.colaboradores.filter(c => c.matricula !== mat);
+      saveDb();
+      populateColabSelectors();
       renderEquipe();
     }
 
     function renderEquipe() {
-      document.getElementById('listaEquipe').innerHTML = db.colaboradores.map(c =>
-        `<tr><td>${c.matricula}</td><td>${c.nome}</td><td><button type="button" class="btn btn-peq ${c.ativo ? '' : 'btn-escuro'}" onclick="alternarAtivo('${c.matricula}')">${c.ativo ? 'Ativo' : 'Inativo'}</button></td></tr>`
+      document.getElementById('tbodyEquipe').innerHTML = db.colaboradores.map(c =>
+        `<tr>
+          <td>${c.matricula}</td>
+          <td>${c.nome}</td>
+          <td><span class="${c.ativo ? 'badge-ok' : 'badge-no'}">${c.ativo ? 'Ativo' : 'Inativo'}</span></td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-blue" onclick="editColab('${c.matricula}')">Editar</button>
+            <button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab('${c.matricula}')">${c.ativo ? 'Inativar' : 'Ativar'}</button>
+            <button type="button" class="btn btn-sm btn-red" onclick="deleteColab('${c.matricula}')">Excluir</button>
+          </td>
+        </tr>`
       ).join('');
     }
 
-    function salvarConfigNuvem() {
-      db.config.urlNuvem = document.getElementById('urlWebAppNuvem').value.trim();
-      db.config.urlPro = document.getElementById('urlWebAppPro').value.trim();
-      salvar();
-      document.getElementById('msgConfigNuvem').textContent = 'URLs das 2 planilhas salvas com sucesso.';
+    function salvarUrlsPlanilhas() {
+      db.config.urlNuvem = document.getElementById('cfgUrlNuvem').value.trim();
+      db.config.urlPro = document.getElementById('cfgUrlPro').value.trim();
+      saveDb();
+      document.getElementById('msgPlanilhas').textContent = 'URLs salvas com sucesso.';
     }
 
-    async function enviarConsolidadoMatriz() {
-      const mes = document.getElementById('filtroMes').value;
-      const lista = resumoApuracao();
-      if (!db.config.urlPro) return alert('Cole primeiro a URL da Planilha 2 (Produtividade & PRÓ).');
-      for (const r of lista) {
-        await enviarParaNuvem('pro', {
+    async function enviarFechamentoPro() {
+      if (!db.config.urlPro) return alert('Informe a URL do Web App da Planilha 2 (Produtividade & PRÓ).');
+      const mes = document.getElementById('filterMes').value;
+      const rows = buildApuracaoRows();
+      for (const r of rows) {
+        await postWebhook('pro', {
           aba: 'PRO',
           registroPro: {
             id: `${mes}-${r.matricula}`,
             mes,
             categoria: 'FECHAMENTO_PRO',
-            data: hoje(),
+            data: todayISO(),
             matricula: r.matricula,
             nome: r.nome,
             horasPrev: r.horasPrev,
             horasProd: r.hProd.toFixed(2),
-            abs: r.absTexto,
+            abs: r.absLabel,
             produtividade: r.pctProd.toFixed(1) + '%',
-            ocorrencias: r.ocTexto,
+            ocorrencias: r.ocLabel,
             statusPro: r.status,
             premio: r.premio
           }
         });
       }
-      document.getElementById('msgConfigNuvem').textContent = `Fechamento de ${mes} enviado para a Planilha Produtividade & PRÓ.`;
-    }
-
-    async function sincronizarNuvem() {
-      const url = (db.config.urlNuvem || '').trim();
-      if (!url) {
-        popularMeses();
-        renderRastreio();
-        return;
-      }
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        document.getElementById('msgConfigNuvem').textContent = `Matriz Nuvem conectada (${data.linhas || 0} lançamentos).`;
-      } catch (e) {}
-      popularMeses();
-      renderRastreio();
-    }
-
-    function backupELimparBaseNuvem() {
-      if (!db.lancamentos.length) return alert('A Base Nuvem local já está vazia.');
-      const cab = 'ID;Data;Matricula;Nome;Inicio;Fim;Horas;Atividade;Tipo;Meta;Qtd;Extra
-';
-      const lin = db.lancamentos.map(l => `${l.id};${l.data};${l.matricula};${l.nome};${l.ini};${l.fim};${l.horas};${l.atividade};${l.tipo};${l.meta};${l.qtd};${l.extra ? 'SIM' : 'NAO'}`).join('
-');
-      const blob = new Blob([cab + lin], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-matriz-nuvem-${hoje()}.csv`;
-      a.click();
-      if (confirm('Backup baixado! Deseja apagar agora os lançamentos da Base Nuvem local para liberar espaço?')) {
-        db.lancamentos = [];
-        salvar();
-        popularMeses();
-        renderRastreio();
-        document.getElementById('msgConfigNuvem').textContent = 'Backup salvo e Base Nuvem local limpa.';
-      }
+      document.getElementById('msgPlanilhas').textContent = `Fechamento de ${mes} enviado para a Planilha Produtividade e PRO V2.`;
     }
   </script>
 </body>
