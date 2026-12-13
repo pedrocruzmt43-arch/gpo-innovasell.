@@ -1,969 +1,1089 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>GPO — Gestão de Produtividade Operacional | Innovasell</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; }
-    .tab-active { border-bottom: 2px solid #10b981; color: #065f46; font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #10b981; color: #052e16;
+      font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .login-card {
+      max-width: 540px;
+      margin: 12px auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .login-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .tab-btn {
+      padding: 14px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .tab-btn.active-op {
+      background: #ffffff;
+      color: #047857;
+      border-bottom: 3px solid #10b981;
+      font-weight: 700;
+    }
+    .tab-btn.active-ge {
+      background: #ffffff;
+      color: #0f172a;
+      border-bottom: 3px solid #0f172a;
+      font-weight: 700;
+    }
+    .form-box { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .form-box h2 { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .form-box p.desc { font-size: 12px; color: #64748b; margin-top: 2px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:focus, select:focus { outline: 2px solid #10b981; border-color: #10b981; }
+    .btn-primary-green {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #059669; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary-green:hover { background: #047857; }
+    .btn-primary-dark {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #0f172a; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary-dark:hover { background: #1e293b; }
+    .btn-sm { padding: 7px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .error-msg { font-size: 12px; color: #dc2626; font-weight: 600; }
+    .footer-note {
+      padding-top: 10px; border-top: 1px solid #f1f5f9;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: #94a3b8;
+    }
+    .link-btn { background: none; border: none; color: #475569; text-decoration: underline; font-size: 11px; cursor: pointer; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .stat-val { font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+    .stat-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .gestor-nav {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 6px 10px; display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px;
+    }
+    .gnav-btn {
+      padding: 10px 12px; border: none; background: transparent; color: #64748b;
+      font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .gnav-btn.active { color: #047857; border-bottom-color: #10b981; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { background: #f1f5f9; color: #475569; text-transform: uppercase; text-align: left; padding: 10px 12px; font-size: 11px; }
+    td { padding: 10px 12px; border-top: 1px solid #f1f5f9; }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .space-y > * + * { margin-top: 16px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="notranslate">
 
-  <!-- TOPO -->
-  <header class="bg-slate-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow">
-          GPO
-        </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">GPO</div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight">Gestão de Produtividade Operacional</h1>
-          <p class="text-xs text-slate-300">Innovasell • Rastreabilidade E2E & Apuração PRÓ</p>
+          <div class="brand-title">Gestão de Produtividade Operacional</div>
+          <div class="brand-sub">Innovasell • Rastreabilidade E2E &amp; Apuração PRÓ</div>
         </div>
       </div>
-      <div id="headerUserArea" class="flex items-center gap-2"></div>
+      <div id="headerUserArea" style="display:flex; align-items:center; gap:8px;"></div>
     </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- TELA DE SELEÇÃO DE PERFIL / LOGIN -->
-    <section id="loginView" class="max-w-xl mx-auto mt-4">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-100/70">
-          <button id="btnTabOp" onclick="switchLoginTab('operador')" class="py-3.5 text-sm font-semibold text-center transition bg-white text-emerald-700 border-b-2 border-emerald-500">
-            Acesso Operador
-          </button>
-          <button id="btnTabGestor" onclick="switchLoginTab('gestor')" class="py-3.5 text-sm font-semibold text-center text-slate-500 hover:text-slate-800 transition">
-            Acesso Gestão
-          </button>
+  <main>
+    <!-- TELA DE LOGIN -->
+    <section id="loginView">
+      <div class="login-card">
+        <div class="login-tabs">
+          <button type="button" id="btnTabOp" class="tab-btn active-op">Acesso Operador</button>
+          <button type="button" id="btnTabGestor" class="tab-btn">Acesso Gestão</button>
         </div>
 
-        <!-- FORM OPERADOR -->
-        <div id="formLoginOperador" class="p-6 space-y-4">
+        <div id="formLoginOperador" class="form-box">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Portal do Operador</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Digite sua matrícula individual para lançar suas atividades e acompanhar seu resultado.</p>
+            <h2>Portal do Operador</h2>
+            <p class="desc">Digite sua matrícula individual para lançar suas atividades e acompanhar seu resultado.</p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula</label>
-            <input id="inputMatricula" type="text" inputmode="numeric" placeholder="Ex.: 1001"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+            <label for="inputMatricula">Matrícula</label>
+            <input id="inputMatricula" type="text" inputmode="numeric" placeholder="Ex.: 1001" />
           </div>
-          <p id="loginOpError" class="text-xs text-red-600 font-medium hidden"></p>
-          <button onclick="loginOperador()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-            Entrar no Meu Painel
-          </button>
-          <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400">
-            Privacidade garantida: este sistema não coleta localização, câmera, contatos ou arquivos do seu aparelho.
+          <div id="loginOpError" class="error-msg hidden"></div>
+          <button type="button" id="btnEntrarOperador" class="btn-primary-green">Entrar no Meu Painel</button>
+          <div class="footer-note">
+            <span>Sem coleta de dados do aparelho.</span>
+            <button type="button" class="link-btn btn-reset-base">Restaurar base inicial</button>
           </div>
         </div>
 
-        <!-- FORM GESTOR -->
-        <div id="formLoginGestor" class="p-6 space-y-4 hidden">
+        <div id="formLoginGestor" class="form-box hidden">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Portal da Liderança</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Acesso restrito aos gestores autorizados.</p>
+            <h2>Portal da Liderança</h2>
+            <p class="desc">Acesso restrito aos gestores autorizados.</p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Gestor</label>
-            <input id="inputGestorNome" type="text" placeholder="Ex.: Pedro Cruz"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-800 text-sm" />
+            <label for="inputGestorNome">Nome do Gestor</label>
+            <input id="inputGestorNome" type="text" placeholder="Ex.: Pedro Cruz" autocomplete="username" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
-            <input id="inputGestorSenha" type="password" placeholder="••••••••"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-800 text-sm" />
+            <label for="inputGestorSenha">Senha</label>
+            <input id="inputGestorSenha" type="password" placeholder="••••••••" autocomplete="current-password" />
           </div>
-          <p id="loginGestorError" class="text-xs text-red-600 font-medium hidden"></p>
-          <button onclick="loginGestor()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
-            Entrar como Gestão
-          </button>
+          <div id="loginGestorError" class="error-msg hidden"></div>
+          <button type="button" id="btnEntrarGestor" class="btn-primary-dark">Entrar como Gestão</button>
+          <div class="footer-note">
+            <span>Acesso exclusivo da liderança.</span>
+            <button type="button" class="link-btn btn-reset-base">Restaurar acessos padrão</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PAINEL DO OPERADOR -->
-    <section id="operadorView" class="hidden space-y-6">
-      <!-- ALERTA OCORRÊNCIA (SOMENTE INFORMATIVO PARA PRÓ) -->
-      <div id="opOcorrenciaBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900"></div>
+    <!-- PAINEL OPERADOR -->
+    <section id="operadorView" class="hidden space-y">
+      <div id="opOcorrenciaBanner" class="card hidden" style="background:#fffbeb; border-color:#fcd34d; color:#78350f; font-size:12px;"></div>
 
-      <!-- CARDS INDIVIDUAIS -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase">Horas Úteis (Dias Úteis)</span>
-          <p id="opCardHoras" class="text-2xl font-extrabold text-slate-900 mt-1">0,00 h</p>
-          <span class="text-[11px] text-slate-400">Almoço 12h–13h descontado</span>
+      <div class="grid-4">
+        <div class="card">
+          <div class="stat-label">Horas Úteis (Dias Úteis)</div>
+          <div id="opCardHoras" class="stat-val">0,00 h</div>
+          <div class="stat-sub">Almoço 12h–13h descontado</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase">Produtividade PRÓ</span>
-          <p id="opCardProd" class="text-2xl font-extrabold text-emerald-600 mt-1">0,0%</p>
-          <span class="text-[11px] text-slate-400">Piso mínimo exigido: 87%</span>
+        <div class="card">
+          <div class="stat-label">Produtividade PRÓ</div>
+          <div id="opCardProd" class="stat-val" style="color:#059669;">0,0%</div>
+          <div class="stat-sub">Piso mínimo exigido: 87%</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase">Pausa Café / Abonadas</span>
-          <p id="opCardNeutras" class="text-2xl font-extrabold text-sky-700 mt-1">0,00 h</p>
-          <span class="text-[11px] text-slate-400">Não prejudicam sua meta</span>
+        <div class="card">
+          <div class="stat-label">Pausa Café / Abonadas</div>
+          <div id="opCardNeutras" class="stat-val" style="color:#0369a1;">0,00 h</div>
+          <div class="stat-sub">Não prejudicam sua meta</div>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-[11px] font-semibold text-slate-500 uppercase">Hora Extra (FDS/Feriado)</span>
-          <p id="opCardExtra" class="text-2xl font-extrabold text-slate-700 mt-1">0,00 h</p>
-          <span class="text-[11px] text-slate-400">Fora da apuração PRÓ</span>
+        <div class="card">
+          <div class="stat-label">Hora Extra (FDS/Feriado)</div>
+          <div id="opCardExtra" class="stat-val">0,00 h</div>
+          <div class="stat-sub">Fora da apuração PRÓ</div>
         </div>
       </div>
 
-      <!-- NOVO LANÇAMENTO -->
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="card space-y">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Registrar Atividade</h2>
-            <p class="text-xs text-slate-500">Jornada padrão 08:00 às 17:00 (desconto automático de 1h se cruzar 12:00–13:00).</p>
+            <h3 style="font-size:16px; font-weight:700;">Registrar Atividade</h3>
+            <p style="font-size:12px; color:#64748b;">Jornada padrão 08:00 às 17:00 (desconto automático de 1h se cruzar 12:00–13:00).</p>
           </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">
-            <input id="opIsFeriado" type="checkbox" class="rounded text-emerald-600" />
-            Marcar se hoje for Feriado / Hora Extra
+          <label style="display:inline-flex; align-items:center; gap:6px; background:#f1f5f9; padding:8px 12px; border-radius:8px; margin:0; cursor:pointer;">
+            <input id="opIsFeriado" type="checkbox" style="width:auto;" />
+            <span>Feriado / Hora Extra</span>
           </label>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid-5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Data</label>
-            <input id="opData" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="opData">Data</label>
+            <input id="opData" type="date" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Hora Início</label>
-            <input id="opInicio" type="time" value="08:00" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="opInicio">Hora Início</label>
+            <input id="opInicio" type="time" value="08:00" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Hora Fim</label>
-            <input id="opFim" type="time" value="10:00" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="opFim">Hora Fim</label>
+            <input id="opFim" type="time" value="10:00" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Atividade / Processo</label>
-            <select id="opProcesso" onchange="toggleQtdField()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            <label for="opProcesso">Atividade / Processo</label>
+            <select id="opProcesso"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Qtd Produzida</label>
-            <input id="opQtd" type="number" min="0" step="1" placeholder="Ex.: 45"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="opQtd">Qtd Produzida</label>
+            <input id="opQtd" type="number" min="0" step="1" placeholder="Ex.: 45" />
           </div>
         </div>
 
-        <div class="flex justify-end">
-          <button onclick="salvarLancamentoOperador()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-            Salvar Lançamento
-          </button>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btnSalvarLancamento" class="btn-sm btn-green" style="padding:10px 18px; font-size:13px;">Salvar Lançamento</button>
         </div>
       </div>
 
-      <!-- HISTÓRICO INDIVIDUAL -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">Meus Lançamentos Registrados</h3>
-          <span id="opTotalRegistros" class="text-xs text-slate-500">0 registros</span>
+      <div class="table-wrap">
+        <div style="padding:14px 16px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:13px;">Meus Lançamentos Registrados</strong>
+          <span id="opTotalRegistros" style="font-size:12px; color:#64748b;">0 registros</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-100 text-slate-600 uppercase">
-                <th class="py-3 px-4">Data</th>
-                <th class="py-3 px-4">Horário</th>
-                <th class="py-3 px-4">Tempo Líq.</th>
-                <th class="py-3 px-4">Atividade</th>
-                <th class="py-3 px-4">Produzido</th>
-                <th class="py-3 px-4">Produtividade</th>
-                <th class="py-3 px-4">Regra PRÓ</th>
-              </tr>
-            </thead>
-            <tbody id="opTabelaBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Horário</th>
+              <th>Tempo Líq.</th>
+              <th>Atividade</th>
+              <th>Produzido</th>
+              <th>Produtividade</th>
+              <th>Regra PRÓ</th>
+            </tr>
+          </thead>
+          <tbody id="opTabelaBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- PAINEL DO GESTOR -->
-    <section id="gestorView" class="hidden space-y-5">
-      <!-- NAVEGAÇÃO DE ABAS GESTÃO -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-3 flex overflow-x-auto gap-4 text-xs sm:text-sm">
-        <button onclick="switchGestorTab('rastreio')" id="gTab-rastreio" class="py-3.5 px-2 whitespace-nowrap tab-active">1. Rastreabilidade & Lançamentos</button>
-        <button onclick="switchGestorTab('pro')" id="gTab-pro" class="py-3.5 px-2 whitespace-nowrap text-slate-500">2. Apuração PRÓ & Exportação</button>
-        <button onclick="switchGestorTab('ocorrencias')" id="gTab-ocorrencias" class="py-3.5 px-2 whitespace-nowrap text-slate-500">3. Ocorrências / RNC (6M)</button>
-        <button onclick="switchGestorTab('metas')" id="gTab-metas" class="py-3.5 px-2 whitespace-nowrap text-slate-500">4. Processos & APHs (87%)</button>
-        <button onclick="switchGestorTab('pdi')" id="gTab-pdi" class="py-3.5 px-2 whitespace-nowrap text-slate-500">5. Feedbacks & Desligamentos</button>
-        <button onclick="switchGestorTab('acessos')" id="gTab-acessos" class="py-3.5 px-2 whitespace-nowrap text-slate-500">6. Matrículas & Gestão</button>
+    <!-- PAINEL GESTOR -->
+    <section id="gestorView" class="hidden">
+      <div class="gestor-nav">
+        <button type="button" class="gnav-btn active" data-gtab="rastreio">1. Rastreabilidade &amp; Lançamentos</button>
+        <button type="button" class="gnav-btn" data-gtab="pro">2. Apuração PRÓ &amp; Exportação</button>
+        <button type="button" class="gnav-btn" data-gtab="ocorrencias">3. Ocorrências / RNC (6M)</button>
+        <button type="button" class="gnav-btn" data-gtab="metas">4. Processos &amp; APHs (87%)</button>
+        <button type="button" class="gnav-btn" data-gtab="pdi">5. Feedbacks &amp; Desligamentos</button>
+        <button type="button" class="gnav-btn" data-gtab="acessos">6. Matrículas &amp; Gestão</button>
       </div>
 
-      <!-- ABA 1: RASTREABILIDADE -->
-      <div id="gPanel-rastreio" class="space-y-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div id="gPanel-rastreio" class="space-y">
+        <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Auditoria de Lançamentos da Equipe</h2>
-            <p class="text-xs text-slate-500">Filtre por colaborador e apague marcações incorretas para o operador relançar.</p>
+            <h3 style="font-size:14px; font-weight:700;">Auditoria de Lançamentos da Equipe</h3>
+            <p style="font-size:12px; color:#64748b;">Filtre por colaborador e apague marcações incorretas para o operador relançar.</p>
           </div>
-          <select id="filtroColabRastreio" onchange="renderGestorRastreio()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          <select id="filtroColabRastreio" style="max-width:260px;">
             <option value="TODOS">Todos os colaboradores</option>
           </select>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="table-wrap">
+          <table>
             <thead>
-              <tr class="bg-slate-100 text-slate-600 uppercase">
-                <th class="py-3 px-4">Data</th>
-                <th class="py-3 px-4">Colaborador</th>
-                <th class="py-3 px-4">Horário</th>
-                <th class="py-3 px-4">Tempo Líq.</th>
-                <th class="py-3 px-4">Atividade</th>
-                <th class="py-3 px-4">Qtd</th>
-                <th class="py-3 px-4">Produtividade</th>
-                <th class="py-3 px-4">Status PRÓ</th>
-                <th class="py-3 px-4 text-right">Ação</th>
+              <tr>
+                <th>Data</th>
+                <th>Colaborador</th>
+                <th>Horário</th>
+                <th>Tempo Líq.</th>
+                <th>Atividade</th>
+                <th>Qtd</th>
+                <th>Produtividade</th>
+                <th>Status PRÓ</th>
+                <th style="text-align:right;">Ação</th>
               </tr>
             </thead>
-            <tbody id="gestorRastreioBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="gestorRastreioBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- ABA 2: APURAÇÃO PRÓ & EXPORTAÇÃO -->
-      <div id="gPanel-pro" class="hidden space-y-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-4">
+      <div id="gPanel-pro" class="hidden space-y">
+        <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center;">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase">Dias Úteis no Mês</label>
-              <input id="proDiasUteis" type="number" value="20" min="1" max="31" onchange="renderGestorPro()"
-                class="mt-1 w-24 px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold" />
+              <label for="proDiasUteis">Dias Úteis no Mês</label>
+              <input id="proDiasUteis" type="number" value="20" min="1" max="31" style="width:90px;" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase">Meta Mínima (Piso)</label>
-              <p class="mt-1.5 text-sm font-extrabold text-emerald-700">87,0% (Jornada 8h/dia)</p>
+              <div class="stat-label">Meta Mínima (Piso)</div>
+              <div style="font-size:14px; font-weight:800; color:#047857; margin-top:4px;">87,0% (Jornada 8h/dia)</div>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase">Regra FDS / Feriado</label>
-              <p class="mt-1.5 text-xs font-semibold text-slate-600">Excluído automaticamente do PRÓ</p>
+              <div class="stat-label">Regra FDS / Feriado</div>
+              <div style="font-size:12px; color:#475569; margin-top:4px;">Excluído do PRÓ</div>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="copiarParaPlanilha()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-              Copiar p/ Google Sheets (Ctrl+V)
-            </button>
-            <button onclick="baixarCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-              Baixar CSV do Mês
-            </button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btnCopiarSheets" class="btn-sm btn-dark">Copiar p/ Google Sheets</button>
+            <button type="button" id="btnBaixarCSV" class="btn-sm btn-green">Baixar CSV do Mês</button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="table-wrap">
+          <table>
             <thead>
-              <tr class="bg-slate-100 text-slate-600 uppercase">
-                <th class="py-3 px-4">Matrícula</th>
-                <th class="py-3 px-4">Colaborador</th>
-                <th class="py-3 px-4">Horas Úteis</th>
-                <th class="py-3 px-4">Abonadas/Café</th>
-                <th class="py-3 px-4">Extra FDS (Fora)</th>
-                <th class="py-3 px-4">Produtividade</th>
-                <th class="py-3 px-4">% ABS (Editável)</th>
-                <th class="py-3 px-4">Ocorrência 6M</th>
-                <th class="py-3 px-4">Status PRÓ</th>
-                <th class="py-3 px-4">Prêmio Estimado</th>
+              <tr>
+                <th>Matrícula</th>
+                <th>Colaborador</th>
+                <th>Horas Úteis</th>
+                <th>Abonadas/Café</th>
+                <th>Extra FDS</th>
+                <th>Produtividade</th>
+                <th>% ABS</th>
+                <th>Ocorrência 6M</th>
+                <th>Status PRÓ</th>
+                <th>Prêmio</th>
               </tr>
             </thead>
-            <tbody id="gestorProBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="gestorProBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- ABA 3: OCORRÊNCIAS / RNC (TRAVA 6 MESES NO PRÓ) -->
-      <div id="gPanel-ocorrencias" class="hidden space-y-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+      <div id="gPanel-ocorrencias" class="hidden space-y">
+        <div class="card space-y">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Registrar Advertência ou RNC (Erro Operacional)</h2>
-            <p class="text-xs text-slate-500">Bloqueia apenas o prêmio PRÓ por 180 dias (6 meses). O colaborador continua lançando suas atividades diariamente.</p>
+            <h3 style="font-size:14px; font-weight:700;">Registrar Advertência ou RNC (Erro Operacional)</h3>
+            <p style="font-size:12px; color:#64748b;">Inelegibilidade no PRÓ por 180 dias (6 meses). Não bloqueia lançamentos diários do colaborador.</p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <select id="ocColab" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
-            <select id="ocTipo" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          <div class="grid-4">
+            <select id="ocColab"></select>
+            <select id="ocTipo">
               <option value="Advertência Escrita">Advertência Escrita</option>
               <option value="Advertência Verbal Formal">Advertência Verbal Formal</option>
               <option value="RNC - Erro Operacional">RNC - Erro Operacional</option>
             </select>
-            <input id="ocData" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <input id="ocMotivo" type="text" placeholder="Descrição breve da ocorrência..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <input id="ocData" type="date" />
+            <input id="ocMotivo" type="text" placeholder="Motivo / descrição..." />
           </div>
-          <div class="flex justify-end">
-            <button onclick="adicionarOcorrencia()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
-              Registrar Ocorrência (6 Meses)
-            </button>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" id="btnAddOcorrencia" class="btn-sm btn-amber" style="padding:9px 14px;">Registrar Ocorrência (6M)</button>
           </div>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="table-wrap">
+          <table>
             <thead>
-              <tr class="bg-slate-100 text-slate-600 uppercase">
-                <th class="py-3 px-4">Colaborador</th>
-                <th class="py-3 px-4">Tipo</th>
-                <th class="py-3 px-4">Data</th>
-                <th class="py-3 px-4">Inelegível PRÓ até</th>
-                <th class="py-3 px-4">Motivo</th>
-                <th class="py-3 px-4 text-right">Ação</th>
+              <tr>
+                <th>Colaborador</th>
+                <th>Tipo</th>
+                <th>Data</th>
+                <th>Inelegível PRÓ até</th>
+                <th>Motivo</th>
+                <th style="text-align:right;">Ação</th>
               </tr>
             </thead>
-            <tbody id="gestorOcorrenciasBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="gestorOcorrenciasBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- ABA 4: PROCESSOS E APHS -->
-      <div id="gPanel-metas" class="hidden space-y-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h2 class="text-sm font-bold text-slate-900">Cadastrar / Editar Atividade e Meta por Hora (APH)</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input id="metaNome" type="text" placeholder="Nome da Atividade (ex.: Processos Rápidos)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <select id="metaTipo" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-              <option value="produtiva">Atividade Produtiva (Exige Meta)</option>
-              <option value="neutra">Pausa Café (Neutra - 20min/dia)</option>
+      <div id="gPanel-metas" class="hidden space-y">
+        <div class="card space-y">
+          <h3 style="font-size:14px; font-weight:700;">Cadastrar / Editar Atividade e Meta por Hora (APH)</h3>
+          <div class="grid-4">
+            <input id="metaNome" type="text" placeholder="Nome da Atividade" />
+            <select id="metaTipo">
+              <option value="produtiva">Atividade Produtiva</option>
+              <option value="neutra">Pausa Café (Neutra)</option>
               <option value="abonada">Divulgações / Comunicado (Abonada)</option>
             </select>
-            <input id="metaHora" type="number" min="0" placeholder="Meta 100% por Hora (ex.: 40)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <button onclick="adicionarProcesso()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-              Salvar Atividade
-            </button>
+            <input id="metaHora" type="number" min="0" placeholder="Meta 100% / Hora" />
+            <button type="button" id="btnAddProcesso" class="btn-sm btn-green">Salvar Atividade</button>
           </div>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="table-wrap">
+          <table>
             <thead>
-              <tr class="bg-slate-100 text-slate-600 uppercase">
-                <th class="py-3 px-4">Atividade / Processo</th>
-                <th class="py-3 px-4">Classificação</th>
-                <th class="py-3 px-4">Meta 100% / Hora</th>
-                <th class="py-3 px-4">Piso Mínimo 87% / Hora</th>
-                <th class="py-3 px-4 text-right">Ação</th>
+              <tr>
+                <th>Atividade / Processo</th>
+                <th>Classificação</th>
+                <th>Meta 100% / Hora</th>
+                <th>Piso 87% / Hora</th>
+                <th style="text-align:right;">Ação</th>
               </tr>
             </thead>
-            <tbody id="gestorMetasBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="gestorMetasBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- ABA 5: FEEDBACKS & PRÓXIMOS DESLIGAMENTOS -->
-      <div id="gPanel-pdi" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h2 class="text-sm font-bold text-slate-900">Feedbacks & Plano de Desenvolvimento (PDI)</h2>
-          <div class="space-y-2">
-            <select id="pdiColab" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
-            <input id="pdiFoco" type="text" placeholder="Ponto de desenvolvimento / meta comportamental..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <button onclick="adicionarPDI()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Registrar PDI</button>
-          </div>
-          <div id="listaPDI" class="space-y-2 pt-2"></div>
+      <div id="gPanel-pdi" class="hidden grid-2">
+        <div class="card space-y">
+          <h3 style="font-size:14px; font-weight:700;">Feedbacks &amp; Plano de Desenvolvimento (PDI)</h3>
+          <select id="pdiColab"></select>
+          <input id="pdiFoco" type="text" placeholder="Ponto de desenvolvimento / plano..." />
+          <button type="button" id="btnAddPDI" class="btn-primary-dark">Registrar PDI</button>
+          <div id="listaPDI" class="space-y"></div>
         </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h2 class="text-sm font-bold text-slate-900">Pipeline de Próximos Desligamentos / Experiência</h2>
-          <div class="space-y-2">
-            <select id="deslColab" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="deslData" type="date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="deslMotivo" type="text" placeholder="Ex.: Fim 45 dias / Término contrato" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            </div>
-            <button onclick="adicionarDesligamento()" class="w-full py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Agendar Acompanhamento</button>
+        <div class="card space-y">
+          <h3 style="font-size:14px; font-weight:700;">Próximos Desligamentos / Experiência</h3>
+          <select id="deslColab"></select>
+          <div class="grid-2">
+            <input id="deslData" type="date" />
+            <input id="deslMotivo" type="text" placeholder="Ex.: Fim 45 dias / Término" />
           </div>
-          <div id="listaDesligamentos" class="space-y-2 pt-2"></div>
+          <button type="button" id="btnAddDesligamento" class="btn-sm btn-danger" style="width:100%; padding:11px;">Agendar Desligamento</button>
+          <div id="listaDesligamentos" class="space-y"></div>
         </div>
       </div>
 
-      <!-- ABA 6: MATRÍCULAS & GESTÃO -->
-      <div id="gPanel-acessos" class="hidden space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- CADASTRO OPERADORES -->
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h2 class="text-sm font-bold text-slate-900">Liberar Matrícula de Colaborador</h2>
-            <p class="text-xs text-slate-500">Cadastre nome e matrícula individual para o operador entrar no Portal.</p>
-            <div class="grid grid-cols-3 gap-2">
-              <input id="novoColabMat" type="text" placeholder="Matrícula (ex: 1005)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="novoColabNome" type="text" placeholder="Nome completo" class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            </div>
-            <button onclick="cadastrarColaborador()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-              Cadastrar e Liberar Acesso
-            </button>
-            <div id="listaColaboradores" class="divide-y divide-slate-100 pt-2 text-xs"></div>
+      <div id="gPanel-acessos" class="hidden grid-2">
+        <div class="card space-y">
+          <h3 style="font-size:14px; font-weight:700;">Liberar Matrícula de Colaborador</h3>
+          <p style="font-size:12px; color:#64748b;">Cadastre nome e matrícula individual para o operador entrar no sistema.</p>
+          <div class="grid-2">
+            <input id="novoColabMat" type="text" placeholder="Matrícula (ex: 1005)" />
+            <input id="novoColabNome" type="text" placeholder="Nome completo" />
           </div>
+          <button type="button" id="btnCadColaborador" class="btn-primary-green">Cadastrar e Liberar Acesso</button>
+          <div id="listaColaboradores"></div>
+        </div>
 
-          <!-- CADASTRO GESTORES (SOMENTE ADMIN MASTER PEDRO CRUZ) -->
-          <div id="boxGestoresMaster" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h2 class="text-sm font-bold text-slate-900">Gerenciar Acessos de Liderança (Admin Master)</h2>
-            <p class="text-xs text-slate-500">Controle exclusivo de Pedro Cruz para criar ou alterar senhas da gestão.</p>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="novoGestorNome" type="text" placeholder="Nome do Gestor" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <input id="novoGestorSenha" type="text" placeholder="Senha de acesso" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            </div>
-            <button onclick="salvarGestor()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-              Criar / Atualizar Acesso de Gestão
-            </button>
-            <div id="listaGestores" class="divide-y divide-slate-100 pt-2 text-xs"></div>
+        <div id="boxGestoresMaster" class="card space-y">
+          <h3 style="font-size:14px; font-weight:700;">Gerenciar Acessos de Liderança (Admin Master)</h3>
+          <p style="font-size:12px; color:#64748b;">Controle exclusivo de Pedro Cruz para criar ou alterar senhas da gestão.</p>
+          <div class="grid-2">
+            <input id="novoGestorNome" type="text" placeholder="Nome do Gestor" />
+            <input id="novoGestorSenha" type="text" placeholder="Senha de acesso" />
           </div>
+          <button type="button" id="btnSalvarGestor" class="btn-primary-dark">Criar / Atualizar Acesso de Gestão</button>
+          <div id="listaGestores"></div>
         </div>
       </div>
     </section>
-
   </main>
 
   <script>
-    const STORAGE_KEY = 'gpo_innovasell_v2';
+    (function() {
+      const STORAGE_KEY = 'gpo_innovasell_v3';
 
-    const defaultState = {
-      gestores: [
-        { nome: 'Pedro Cruz', senha: 'Ph141414.', master: true },
-        { nome: 'Dani Castro', senha: 'Innovassel2027.', master: false }
-      ],
-      colaboradores: [
-        { matricula: '1001', nome: 'Flávio Souza', ativo: true, abs: 0.0 },
-        { matricula: '1002', nome: 'Jorge Silva', ativo: true, abs: 1.8 },
-        { matricula: '1003', nome: 'Ana Oliveira', ativo: true, abs: 2.3 },
-        { matricula: '1004', nome: 'Carlos Mendes', ativo: true, abs: 3.1 }
-      ],
-      processos: [
-        { id: 'p1', nome: 'Processos Volumosos', tipo: 'produtiva', metaHora: 20 },
-        { id: 'p2', nome: 'Processos Médios', tipo: 'produtiva', metaHora: 30 },
-        { id: 'p3', nome: 'Processos Rápidos', tipo: 'produtiva', metaHora: 40 },
-        { id: 'p4', nome: 'Fracionamento / Pesagem', tipo: 'produtiva', metaHora: 15 },
-        { id: 'p5', nome: 'Separação de Amostras', tipo: 'produtiva', metaHora: 25 },
-        { id: 'p6', nome: 'Pausa Café (10 min)', tipo: 'neutra', metaHora: 0 },
-        { id: 'p7', nome: 'Divulgações / Treinamento', tipo: 'abonada', metaHora: 0 },
-        { id: 'p8', nome: 'Comunicado da Diretoria', tipo: 'abonada', metaHora: 0 }
-      ],
-      lancamentos: [],
-      ocorrencias: [],
-      pdis: [],
-      desligamentos: []
-    };
+      const defaultState = {
+        gestores: [
+          { nome: 'Pedro Cruz', senha: 'Ph141414.', master: true },
+          { nome: 'Dani Castro', senha: 'Innovassel2027.', master: false }
+        ],
+        colaboradores: [
+          { matricula: '1001', nome: 'Flávio Souza', ativo: true, abs: 0.0 },
+          { matricula: '1002', nome: 'Jorge Silva', ativo: true, abs: 1.8 },
+          { matricula: '1003', nome: 'Ana Oliveira', ativo: true, abs: 2.3 },
+          { matricula: '1004', nome: 'Carlos Mendes', ativo: true, abs: 3.1 }
+        ],
+        processos: [
+          { id: 'p1', nome: 'Processos Volumosos', tipo: 'produtiva', metaHora: 20 },
+          { id: 'p2', nome: 'Processos Médios', tipo: 'produtiva', metaHora: 30 },
+          { id: 'p3', nome: 'Processos Rápidos', tipo: 'produtiva', metaHora: 40 },
+          { id: 'p4', nome: 'Fracionamento / Pesagem', tipo: 'produtiva', metaHora: 15 },
+          { id: 'p5', nome: 'Separação de Amostras', tipo: 'produtiva', metaHora: 25 },
+          { id: 'p6', nome: 'Pausa Café (10 min)', tipo: 'neutra', metaHora: 0 },
+          { id: 'p7', nome: 'Divulgações / Treinamento', tipo: 'abonada', metaHora: 0 },
+          { id: 'p8', nome: 'Comunicado da Diretoria', tipo: 'abonada', metaHora: 0 }
+        ],
+        lancamentos: [],
+        ocorrencias: [],
+        pdis: [],
+        desligamentos: []
+      };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
-    let currentUser = null;
+      let state = loadState();
+      let currentUser = null;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function todayISO() {
-      return new Date().toISOString().split('T')[0];
-    }
-
-    function isWeekendOrHoliday(dateStr, isFeriadoFlag) {
-      if (isFeriadoFlag) return true;
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const day = dt.getDay();
-      return day === 0 || day === 6;
-    }
-
-    function calcHorasLiquidas(inicio, fim) {
-      const [h1, m1] = inicio.split(':').map(Number);
-      const [h2, m2] = fim.split(':').map(Number);
-      const t1 = h1 + m1 / 60;
-      const t2 = h2 + m2 / 60;
-      if (t2 <= t1) return 0;
-      let bruto = t2 - t1;
-      if (t1 < 12 && t2 > 13) bruto -= 1;
-      return Math.max(0, Number(bruto.toFixed(2)));
-    }
-
-    function switchLoginTab(tab) {
-      const isOp = tab === 'operador';
-      document.getElementById('formLoginOperador').classList.toggle('hidden', !isOp);
-      document.getElementById('formLoginGestor').classList.toggle('hidden', isOp);
-      document.getElementById('btnTabOp').className = isOp
-        ? 'py-3.5 text-sm font-semibold text-center transition bg-white text-emerald-700 border-b-2 border-emerald-500'
-        : 'py-3.5 text-sm font-semibold text-center text-slate-500 hover:text-slate-800 transition';
-      document.getElementById('btnTabGestor').className = !isOp
-        ? 'py-3.5 text-sm font-semibold text-center transition bg-white text-slate-900 border-b-2 border-slate-900'
-        : 'py-3.5 text-sm font-semibold text-center text-slate-500 hover:text-slate-800 transition';
-    }
-
-    function loginOperador() {
-      const mat = document.getElementById('inputMatricula').value.trim();
-      const err = document.getElementById('loginOpError');
-      const colab = state.colaboradores.find(c => c.matricula === mat && c.ativo);
-      if (!colab) {
-        err.textContent = 'Matrícula não encontrada ou inativa. Solicite liberação ao coordenador.';
-        err.classList.remove('hidden');
-        return;
-      }
-      err.classList.add('hidden');
-      currentUser = { role: 'operador', data: colab };
-      renderApp();
-    }
-
-    function loginGestor() {
-      const nome = document.getElementById('inputGestorNome').value.trim();
-      const senha = document.getElementById('inputGestorSenha').value;
-      const err = document.getElementById('loginGestorError');
-      const gestor = state.gestores.find(g => g.nome.toLowerCase() === nome.toLowerCase() && g.senha === senha);
-      if (!gestor) {
-        err.textContent = 'Nome ou senha inválidos.';
-        err.classList.remove('hidden');
-        return;
-      }
-      err.classList.add('hidden');
-      currentUser = { role: 'gestor', data: gestor };
-      renderApp();
-    }
-
-    function logout() {
-      currentUser = null;
-      renderApp();
-    }
-
-    function renderApp() {
-      const headerArea = document.getElementById('headerUserArea');
-      document.getElementById('loginView').classList.toggle('hidden', !!currentUser);
-      document.getElementById('operadorView').classList.toggle('hidden', !currentUser || currentUser.role !== 'operador');
-      document.getElementById('gestorView').classList.toggle('hidden', !currentUser || currentUser.role !== 'gestor');
-
-      if (!currentUser) {
-        headerArea.innerHTML = '';
-        return;
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...parsed,
+            gestores: Array.isArray(parsed.gestores) && parsed.gestores.length ? parsed.gestores : JSON.parse(JSON.stringify(defaultState.gestores)),
+            colaboradores: Array.isArray(parsed.colaboradores) && parsed.colaboradores.length ? parsed.colaboradores : JSON.parse(JSON.stringify(defaultState.colaboradores)),
+            processos: Array.isArray(parsed.processos) && parsed.processos.length ? parsed.processos : JSON.parse(JSON.stringify(defaultState.processos))
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
       }
 
-      const label = currentUser.role === 'operador'
-        ? `${currentUser.data.nome} (Mat. ${currentUser.data.matricula})`
-        : `${currentUser.data.nome} (${currentUser.data.master ? 'Admin Master' : 'Gestão'})`;
-
-      headerArea.innerHTML = `
-        <span class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg text-slate-200 font-medium">${label}</span>
-        <button onclick="logout()" class="text-xs bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-lg font-bold">Sair</button>
-      `;
-
-      if (currentUser.role === 'operador') initOperadorView();
-      if (currentUser.role === 'gestor') initGestorView();
-    }
-
-    function getActiveOcorrencia(matricula) {
-      const hoje = new Date();
-      return state.ocorrencias.find(o => o.matricula === matricula && new Date(o.ate) >= hoje);
-    }
-
-    function initOperadorView() {
-      document.getElementById('opData').value = todayISO();
-      const sel = document.getElementById('opProcesso');
-      sel.innerHTML = state.processos.map(p => `<option value="${p.id}">${p.nome}</option>`).join('');
-      toggleQtdField();
-
-      const oc = getActiveOcorrencia(currentUser.data.matricula);
-      const banner = document.getElementById('opOcorrenciaBanner');
-      if (oc) {
-        banner.classList.remove('hidden');
-        banner.innerHTML = `<strong>Aviso de Elegibilidade PRÓ:</strong> Você possui registro de <em>${oc.tipo}</em> (${oc.data}). Conforme regra interna, a elegibilidade ao bônus PRÓ fica suspensa até <strong>${oc.ate}</strong>, mas seus lançamentos diários seguem normalmente.`;
-      } else {
-        banner.classList.add('hidden');
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
-      renderOperadorDados();
-    }
 
-    function toggleQtdField() {
-      const pid = document.getElementById('opProcesso').value;
-      const proc = state.processos.find(p => p.id === pid);
-      const qtdInput = document.getElementById('opQtd');
-      if (proc && proc.tipo !== 'produtiva') {
-        qtdInput.value = '';
-        qtdInput.disabled = true;
-        qtdInput.placeholder = 'Não se aplica';
-      } else {
-        qtdInput.disabled = false;
-        qtdInput.placeholder = 'Ex.: 45';
+      function resetBase() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultState));
+        currentUser = null;
+        renderApp();
+        alert('Base restaurada para o padrão inicial.');
       }
-    }
 
-    function salvarLancamentoOperador() {
-      const data = document.getElementById('opData').value;
-      const inicio = document.getElementById('opInicio').value;
-      const fim = document.getElementById('opFim').value;
-      const procId = document.getElementById('opProcesso').value;
-      const qtd = Number(document.getElementById('opQtd').value || 0);
-      const isFeriado = document.getElementById('opIsFeriado').checked;
+      function todayISO() {
+        return new Date().toISOString().split('T')[0];
+      }
 
-      if (!data || !inicio || !fim) return alert('Preencha data, início e fim.');
-      const horas = calcHorasLiquidas(inicio, fim);
-      if (horas <= 0) return alert('A hora final deve ser maior que a inicial.');
+      function isWeekendOrHoliday(dateStr, isFeriadoFlag) {
+        if (isFeriadoFlag) return true;
+        if (!dateStr) return false;
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const day = new Date(y, m - 1, d).getDay();
+        return day === 0 || day === 6;
+      }
 
-      const proc = state.processos.find(p => p.id === procId);
-      const foraPro = isWeekendOrHoliday(data, isFeriado);
+      function calcHorasLiquidas(inicio, fim) {
+        const [h1, m1] = inicio.split(':').map(Number);
+        const [h2, m2] = fim.split(':').map(Number);
+        const t1 = h1 + m1 / 60;
+        const t2 = h2 + m2 / 60;
+        if (t2 <= t1) return 0;
+        let bruto = t2 - t1;
+        if (t1 < 12 && t2 > 13) bruto -= 1;
+        return Math.max(0, Number(bruto.toFixed(2)));
+      }
 
-      state.lancamentos.unshift({
-        id: 'L' + Date.now(),
-        matricula: currentUser.data.matricula,
-        colaborador: currentUser.data.nome,
-        data,
-        inicio,
-        fim,
-        horas,
-        procId: proc.id,
-        procNome: proc.nome,
-        procTipo: proc.tipo,
-        metaHora: proc.metaHora,
-        qtd: proc.tipo === 'produtiva' ? qtd : 0,
-        foraPro
-      });
-      saveState();
-      document.getElementById('opQtd').value = '';
-      renderOperadorDados();
-    }
+      function switchLoginTab(tab) {
+        const isOp = tab === 'operador';
+        document.getElementById('formLoginOperador').classList.toggle('hidden', !isOp);
+        document.getElementById('formLoginGestor').classList.toggle('hidden', isOp);
+        document.getElementById('btnTabOp').className = isOp ? 'tab-btn active-op' : 'tab-btn';
+        document.getElementById('btnTabGestor').className = !isOp ? 'tab-btn active-ge' : 'tab-btn';
+      }
 
-    function renderOperadorDados() {
-      const meus = state.lancamentos.filter(l => l.matricula === currentUser.data.matricula);
-      let horasProd = 0, horasEsperadas = 0, horasNeutras = 0, horasExtra = 0;
-
-      meus.forEach(l => {
-        if (l.foraPro) {
-          horasExtra += l.horas;
+      function loginOperador() {
+        const mat = document.getElementById('inputMatricula').value.trim();
+        const err = document.getElementById('loginOpError');
+        const colab = state.colaboradores.find(c => String(c.matricula).trim() === mat && c.ativo);
+        if (!colab) {
+          err.textContent = 'Matrícula não encontrada ou inativa.';
+          err.classList.remove('hidden');
           return;
         }
-        if (l.procTipo === 'produtiva') {
-          horasProd += l.horas;
-          if (l.metaHora > 0) horasEsperadas += (l.qtd / l.metaHora);
-        } else {
-          horasNeutras += l.horas;
+        err.classList.add('hidden');
+        currentUser = { role: 'operador', data: colab };
+        renderApp();
+      }
+
+      function loginGestor() {
+        const nome = document.getElementById('inputGestorNome').value.trim();
+        const senha = document.getElementById('inputGestorSenha').value;
+        const err = document.getElementById('loginGestorError');
+        const gestor = state.gestores.find(g => g.nome.trim().toLowerCase() === nome.toLowerCase() && g.senha === senha);
+        if (!gestor) {
+          err.textContent = 'Nome ou senha inválidos.';
+          err.classList.remove('hidden');
+          return;
         }
-      });
+        err.classList.add('hidden');
+        currentUser = { role: 'gestor', data: gestor };
+        renderApp();
+      }
 
-      const prodPct = horasProd > 0 ? (horasEsperadas / horasProd) * 100 : 0;
-      document.getElementById('opCardHoras').textContent = horasProd.toFixed(2).replace('.', ',') + ' h';
-      document.getElementById('opCardProd').textContent = prodPct.toFixed(1).replace('.', ',') + '%';
-      document.getElementById('opCardNeutras').textContent = horasNeutras.toFixed(2).replace('.', ',') + ' h';
-      document.getElementById('opCardExtra').textContent = horasExtra.toFixed(2).replace('.', ',') + ' h';
-      document.getElementById('opTotalRegistros').textContent = `${meus.length} registro(s)`;
+      function renderApp() {
+        const headerArea = document.getElementById('headerUserArea');
+        document.getElementById('loginView').classList.toggle('hidden', !!currentUser);
+        document.getElementById('operadorView').classList.toggle('hidden', !currentUser || currentUser.role !== 'operador');
+        document.getElementById('gestorView').classList.toggle('hidden', !currentUser || currentUser.role !== 'gestor');
 
-      const tbody = document.getElementById('opTabelaBody');
-      tbody.innerHTML = meus.map(l => {
-        let prodCell = '—';
-        if (l.procTipo === 'produtiva' && l.metaHora > 0) {
-          const p = (l.qtd / (l.horas * l.metaHora)) * 100;
-          prodCell = `<span class="font-bold ${p >= 87 ? 'text-emerald-700' : 'text-rose-600'}">${p.toFixed(1)}%</span>`;
-        } else if (l.procTipo === 'neutra') {
-          prodCell = '<span class="text-sky-700 font-semibold">Neutra (Café)</span>';
-        } else {
-          prodCell = '<span class="text-indigo-700 font-semibold">Abonada</span>';
+        if (!currentUser) {
+          headerArea.innerHTML = '';
+          return;
         }
-        return `
-          <tr>
-            <td class="py-2.5 px-4">${l.data}</td>
-            <td class="py-2.5 px-4">${l.inicio} - ${l.fim}</td>
-            <td class="py-2.5 px-4 font-semibold">${l.horas.toFixed(2)}h</td>
-            <td class="py-2.5 px-4">${l.procNome}</td>
-            <td class="py-2.5 px-4">${l.procTipo === 'produtiva' ? l.qtd : '—'}</td>
-            <td class="py-2.5 px-4">${prodCell}</td>
-            <td class="py-2.5 px-4">${l.foraPro ? '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">Extra FDS/Fer.</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Válido PRÓ</span>'}</td>
-          </tr>
+
+        const label = currentUser.role === 'operador'
+          ? `${currentUser.data.nome} (Mat. ${currentUser.data.matricula})`
+          : `${currentUser.data.nome} (${currentUser.data.master ? 'Admin Master' : 'Gestão'})`;
+
+        headerArea.innerHTML = `
+          <span style="font-size:12px; background:#1e293b; padding:6px 10px; border-radius:8px; color:#e2e8f0;">${label}</span>
+          <button type="button" id="btnSairTopo" class="btn-sm btn-danger">Sair</button>
         `;
-      }).join('');
-    }
+        document.getElementById('btnSairTopo').addEventListener('click', function() {
+          currentUser = null;
+          renderApp();
+        });
 
-    function switchGestorTab(tab) {
-      ['rastreio', 'pro', 'ocorrencias', 'metas', 'pdi', 'acessos'].forEach(t => {
-        document.getElementById('gPanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('gTab-' + t).className = t === tab
-          ? 'py-3.5 px-2 whitespace-nowrap tab-active'
-          : 'py-3.5 px-2 whitespace-nowrap text-slate-500';
-      });
-      if (tab === 'rastreio') renderGestorRastreio();
-      if (tab === 'pro') renderGestorPro();
-      if (tab === 'ocorrencias') renderGestorOcorrencias();
-      if (tab === 'metas') renderGestorMetas();
-      if (tab === 'pdi') renderGestorPDI();
-      if (tab === 'acessos') renderGestorAcessos();
-    }
+        if (currentUser.role === 'operador') initOperadorView();
+        if (currentUser.role === 'gestor') initGestorView();
+      }
 
-    function initGestorView() {
-      const opts = state.colaboradores.map(c => `<option value="${c.matricula}">${c.matricula} - ${c.nome}</option>`).join('');
-      document.getElementById('filtroColabRastreio').innerHTML = `<option value="TODOS">Todos os colaboradores</option>` + opts;
-      document.getElementById('ocColab').innerHTML = opts;
-      document.getElementById('pdiColab').innerHTML = opts;
-      document.getElementById('deslColab').innerHTML = opts;
-      document.getElementById('ocData').value = todayISO();
-      document.getElementById('deslData').value = todayISO();
-      document.getElementById('boxGestoresMaster').classList.toggle('hidden', !currentUser.data.master);
-      switchGestorTab('rastreio');
-    }
+      function getActiveOcorrencia(matricula) {
+        const hoje = new Date();
+        return state.ocorrencias.find(o => o.matricula === matricula && new Date(o.ate) >= hoje);
+      }
 
-    function renderGestorRastreio() {
-      const filtro = document.getElementById('filtroColabRastreio').value;
-      const lista = filtro === 'TODOS' ? state.lancamentos : state.lancamentos.filter(l => l.matricula === filtro);
-      document.getElementById('gestorRastreioBody').innerHTML = lista.map(l => {
-        let prodTxt = l.procTipo === 'produtiva' && l.metaHora > 0
-          ? `${((l.qtd / (l.horas * l.metaHora)) * 100).toFixed(1)}%`
-          : (l.procTipo === 'neutra' ? 'Café (Neutra)' : 'Abonada');
-        return `
-          <tr>
-            <td class="py-2.5 px-4">${l.data}</td>
-            <td class="py-2.5 px-4 font-semibold">${l.colaborador}</td>
-            <td class="py-2.5 px-4">${l.inicio} - ${l.fim}</td>
-            <td class="py-2.5 px-4">${l.horas.toFixed(2)}h</td>
-            <td class="py-2.5 px-4">${l.procNome}</td>
-            <td class="py-2.5 px-4">${l.procTipo === 'produtiva' ? l.qtd : '—'}</td>
-            <td class="py-2.5 px-4 font-bold">${prodTxt}</td>
-            <td class="py-2.5 px-4">${l.foraPro ? 'Fora PRÓ (FDS/Fer.)' : 'Computado PRÓ'}</td>
-            <td class="py-2.5 px-4 text-right">
-              <button onclick="excluirLancamento('${l.id}')" class="text-rose-600 hover:underline font-bold">Apagar</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
+      function initOperadorView() {
+        document.getElementById('opData').value = todayISO();
+        const sel = document.getElementById('opProcesso');
+        sel.innerHTML = state.processos.map(p => `<option value="${p.id}">${p.nome}</option>`).join('');
+        toggleQtdField();
 
-    function excluirLancamento(id) {
-      if (!confirm('Apagar este lançamento para o colaborador relançar?')) return;
-      state.lancamentos = state.lancamentos.filter(l => l.id !== id);
-      saveState();
-      renderGestorRastreio();
-    }
+        const oc = getActiveOcorrencia(currentUser.data.matricula);
+        const banner = document.getElementById('opOcorrenciaBanner');
+        if (oc) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = `<strong>Aviso de Elegibilidade PRÓ:</strong> Registro de <em>${oc.tipo}</em> (${oc.data}). Elegibilidade ao PRÓ suspensa até <strong>${oc.ate}</strong>; seus lançamentos diários continuam normais.`;
+        } else {
+          banner.classList.add('hidden');
+        }
+        renderOperadorDados();
+      }
 
-    function calcularResumoPro() {
-      const dias = Number(document.getElementById('proDiasUteis').value || 20);
-      const horasPrevistas = dias * 8;
-      return state.colaboradores.filter(c => c.ativo).map(c => {
-        const regs = state.lancamentos.filter(l => l.matricula === c.matricula);
-        let hProd = 0, hEsp = 0, hNeutras = 0, hExtra = 0;
-        regs.forEach(l => {
-          if (l.foraPro) { hExtra += l.horas; return; }
+      function toggleQtdField() {
+        const pid = document.getElementById('opProcesso').value;
+        const proc = state.processos.find(p => p.id === pid);
+        const qtdInput = document.getElementById('opQtd');
+        if (proc && proc.tipo !== 'produtiva') {
+          qtdInput.value = '';
+          qtdInput.disabled = true;
+          qtdInput.placeholder = 'Não se aplica';
+        } else {
+          qtdInput.disabled = false;
+          qtdInput.placeholder = 'Ex.: 45';
+        }
+      }
+
+      function salvarLancamentoOperador() {
+        const data = document.getElementById('opData').value;
+        const inicio = document.getElementById('opInicio').value;
+        const fim = document.getElementById('opFim').value;
+        const procId = document.getElementById('opProcesso').value;
+        const qtd = Number(document.getElementById('opQtd').value || 0);
+        const isFeriado = document.getElementById('opIsFeriado').checked;
+
+        if (!data || !inicio || !fim) return alert('Preencha data, início e fim.');
+        const horas = calcHorasLiquidas(inicio, fim);
+        if (horas <= 0) return alert('A hora final deve ser maior que a inicial.');
+
+        const proc = state.processos.find(p => p.id === procId);
+        const foraPro = isWeekendOrHoliday(data, isFeriado);
+
+        state.lancamentos.unshift({
+          id: 'L' + Date.now(),
+          matricula: currentUser.data.matricula,
+          colaborador: currentUser.data.nome,
+          data, inicio, fim, horas,
+          procId: proc.id, procNome: proc.nome, procTipo: proc.tipo, metaHora: proc.metaHora,
+          qtd: proc.tipo === 'produtiva' ? qtd : 0,
+          foraPro
+        });
+        saveState();
+        document.getElementById('opQtd').value = '';
+        renderOperadorDados();
+      }
+
+      function renderOperadorDados() {
+        const meus = state.lancamentos.filter(l => l.matricula === currentUser.data.matricula);
+        let horasProd = 0, horasEsperadas = 0, horasNeutras = 0, horasExtra = 0;
+
+        meus.forEach(l => {
+          if (l.foraPro) { horasExtra += l.horas; return; }
           if (l.procTipo === 'produtiva') {
-            hProd += l.horas;
-            if (l.metaHora > 0) hEsp += (l.qtd / l.metaHora);
+            horasProd += l.horas;
+            if (l.metaHora > 0) horasEsperadas += (l.qtd / l.metaHora);
           } else {
-            hNeutras += l.horas;
+            horasNeutras += l.horas;
           }
         });
-        const prodPct = hProd > 0 ? (hEsp / hProd) * 100 : 0;
-        const oc = getActiveOcorrencia(c.matricula);
-        let status = 'ELEGÍVEL';
-        let premio = 0;
-        if (oc) {
-          status = `INELEGÍVEL (Ocorrência até ${oc.ate})`;
-        } else if (c.abs > 2.5) {
-          status = 'INELEGÍVEL (ABS > 2,5%)';
-        } else if (prodPct < 87) {
-          status = 'INELEGÍVEL (Meta < 87%)';
-        } else {
-          premio = c.abs < 2.0 ? 150 : 75;
-        }
-        return { ...c, horasPrevistas, hProd, hNeutras, hExtra, prodPct, oc, status, premio };
-      });
-    }
 
-    function renderGestorPro() {
-      const resumo = calcularResumoPro();
-      document.getElementById('gestorProBody').innerHTML = resumo.map(r => `
-        <tr>
-          <td class="py-2.5 px-4 font-mono">${r.matricula}</td>
-          <td class="py-2.5 px-4 font-bold">${r.nome}</td>
-          <td class="py-2.5 px-4">${r.hProd.toFixed(2)}h</td>
-          <td class="py-2.5 px-4">${r.hNeutras.toFixed(2)}h</td>
-          <td class="py-2.5 px-4 text-slate-500">${r.hExtra.toFixed(2)}h</td>
-          <td class="py-2.5 px-4 font-extrabold ${r.prodPct >= 87 ? 'text-emerald-700' : 'text-rose-600'}">${r.prodPct.toFixed(1)}%</td>
-          <td class="py-2.5 px-4">
-            <input type="number" step="0.1" value="${r.abs}" onchange="atualizarAbs('${r.matricula}', this.value)"
-              class="w-16 px-2 py-1 rounded border border-slate-300 text-xs" />%
-          </td>
-          <td class="py-2.5 px-4">${r.oc ? `<span class="text-amber-700 font-bold">Até ${r.oc.ate}</span>` : 'Nenhuma'}</td>
-          <td class="py-2.5 px-4 font-bold ${r.premio > 0 ? 'text-emerald-700' : 'text-rose-600'}">${r.status}</td>
-          <td class="py-2.5 px-4 font-extrabold">R$ ${r.premio.toFixed(2).replace('.', ',')}</td>
-        </tr>
-      `).join('');
-    }
+        const prodPct = horasProd > 0 ? (horasEsperadas / horasProd) * 100 : 0;
+        document.getElementById('opCardHoras').textContent = horasProd.toFixed(2).replace('.', ',') + ' h';
+        document.getElementById('opCardProd').textContent = prodPct.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('opCardNeutras').textContent = horasNeutras.toFixed(2).replace('.', ',') + ' h';
+        document.getElementById('opCardExtra').textContent = horasExtra.toFixed(2).replace('.', ',') + ' h';
+        document.getElementById('opTotalRegistros').textContent = `${meus.length} registro(s)`;
 
-    function atualizarAbs(mat, val) {
-      const c = state.colaboradores.find(x => x.matricula === mat);
-      if (c) { c.abs = Number(val || 0); saveState(); renderGestorPro(); }
-    }
-
-    function copiarParaPlanilha() {
-      const resumo = calcularResumoPro();
-      const linhas = resumo.map(r =>
-        `${r.nome}	${r.hProd.toFixed(2).replace('.', ',')}	${r.prodPct.toFixed(1).replace('.', ',')}%	${r.abs.toFixed(2).replace('.', ',')}%	${r.status}	${r.premio}`
-      ).join('
-');
-      navigator.clipboard.writeText(linhas);
-      alert('Dados copiados! Agora é só dar Ctrl+V na sua planilha do Google Sheets.');
-    }
-
-    function baixarCSV() {
-      const resumo = calcularResumoPro();
-      const header = 'Matricula;Colaborador;Horas_Uteis;Abonadas_Cafe;Extra_FDS;Produtividade_Pct;ABS_Pct;Status_PRO;Premio_BRL
-';
-      const rows = resumo.map(r =>
-        `${r.matricula};${r.nome};${r.hProd.toFixed(2)};${r.hNeutras.toFixed(2)};${r.hExtra.toFixed(2)};${r.prodPct.toFixed(1)}%;${r.abs.toFixed(2)}%;${r.status};${r.premio}`
-      ).join('
-');
-      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'apuracao-pro-innovasell.csv';
-      a.click();
-    }
-
-    function adicionarOcorrencia() {
-      const mat = document.getElementById('ocColab').value;
-      const tipo = document.getElementById('ocTipo').value;
-      const data = document.getElementById('ocData').value;
-      const motivo = document.getElementById('ocMotivo').value.trim();
-      if (!data || !motivo) return alert('Informe a data e o motivo.');
-      const colab = state.colaboradores.find(c => c.matricula === mat);
-      const [y, m, d] = data.split('-').map(Number);
-      const dtAte = new Date(y, m - 1, d);
-      dtAte.setDate(dtAte.getDate() + 180);
-      const ate = dtAte.toISOString().split('T')[0];
-
-      state.ocorrencias.unshift({ id: 'OC' + Date.now(), matricula: mat, nome: colab.nome, tipo, data, ate, motivo });
-      saveState();
-      document.getElementById('ocMotivo').value = '';
-      renderGestorOcorrencias();
-    }
-
-    function renderGestorOcorrencias() {
-      document.getElementById('gestorOcorrenciasBody').innerHTML = state.ocorrencias.map(o => `
-        <tr>
-          <td class="py-2.5 px-4 font-bold">${o.nome}</td>
-          <td class="py-2.5 px-4">${o.tipo}</td>
-          <td class="py-2.5 px-4">${o.data}</td>
-          <td class="py-2.5 px-4 font-bold text-amber-700">${o.ate}</td>
-          <td class="py-2.5 px-4">${o.motivo}</td>
-          <td class="py-2.5 px-4 text-right"><button onclick="removerOcorrencia('${o.id}')" class="text-rose-600 font-bold">Remover</button></td>
-        </tr>
-      `).join('');
-    }
-
-    function removerOcorrencia(id) {
-      state.ocorrencias = state.ocorrencias.filter(o => o.id !== id);
-      saveState();
-      renderGestorOcorrencias();
-    }
-
-    function adicionarProcesso() {
-      const nome = document.getElementById('metaNome').value.trim();
-      const tipo = document.getElementById('metaTipo').value;
-      const metaHora = Number(document.getElementById('metaHora').value || 0);
-      if (!nome) return alert('Informe o nome da atividade.');
-      state.processos.push({ id: 'p' + Date.now(), nome, tipo, metaHora: tipo === 'produtiva' ? metaHora : 0 });
-      saveState();
-      document.getElementById('metaNome').value = '';
-      document.getElementById('metaHora').value = '';
-      renderGestorMetas();
-    }
-
-    function renderGestorMetas() {
-      document.getElementById('gestorMetasBody').innerHTML = state.processos.map(p => `
-        <tr>
-          <td class="py-2.5 px-4 font-bold">${p.nome}</td>
-          <td class="py-2.5 px-4">${p.tipo === 'produtiva' ? 'Produtiva' : (p.tipo === 'neutra' ? 'Pausa Café (Neutra)' : 'Abonada')}</td>
-          <td class="py-2.5 px-4">${p.tipo === 'produtiva' ? p.metaHora + '/h' : '—'}</td>
-          <td class="py-2.5 px-4 font-bold text-emerald-700">${p.tipo === 'produtiva' ? (p.metaHora * 0.87).toFixed(1) + '/h' : '—'}</td>
-          <td class="py-2.5 px-4 text-right"><button onclick="removerProcesso('${p.id}')" class="text-rose-600 font-bold">Excluir</button></td>
-        </tr>
-      `).join('');
-    }
-
-    function removerProcesso(id) {
-      state.processos = state.processos.filter(p => p.id !== id);
-      saveState();
-      renderGestorMetas();
-    }
-
-    function adicionarPDI() {
-      const mat = document.getElementById('pdiColab').value;
-      const foco = document.getElementById('pdiFoco').value.trim();
-      if (!foco) return;
-      const colab = state.colaboradores.find(c => c.matricula === mat);
-      state.pdis.unshift({ id: 'PDI' + Date.now(), nome: colab.nome, foco, data: todayISO() });
-      saveState();
-      document.getElementById('pdiFoco').value = '';
-      renderGestorPDI();
-    }
-
-    function adicionarDesligamento() {
-      const mat = document.getElementById('deslColab').value;
-      const data = document.getElementById('deslData').value;
-      const motivo = document.getElementById('deslMotivo').value.trim();
-      if (!motivo) return;
-      const colab = state.colaboradores.find(c => c.matricula === mat);
-      state.desligamentos.unshift({ id: 'D' + Date.now(), matricula: mat, nome: colab.nome, data, motivo });
-      saveState();
-      document.getElementById('deslMotivo').value = '';
-      renderGestorPDI();
-    }
-
-    function renderGestorPDI() {
-      document.getElementById('listaPDI').innerHTML = state.pdis.map(p => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-start gap-2">
-          <div><p class="font-bold">${p.nome} <span class="text-slate-400 font-normal">(${p.data})</span></p><p class="text-slate-600 mt-0.5">${p.foco}</p></div>
-        </div>
-      `).join('');
-
-      document.getElementById('listaDesligamentos').innerHTML = state.desligamentos.map(d => `
-        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs flex justify-between items-center gap-2">
-          <div><p class="font-bold text-rose-900">${d.nome} — ${d.data}</p><p class="text-rose-700">${d.motivo}</p></div>
-          <button onclick="inativarColab('${d.matricula}')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">Inativar Matrícula</button>
-        </div>
-      `).join('');
-    }
-
-    function cadastrarColaborador() {
-      const mat = document.getElementById('novoColabMat').value.trim();
-      const nome = document.getElementById('novoColabNome').value.trim();
-      if (!mat || !nome) return alert('Preencha matrícula e nome.');
-      if (state.colaboradores.some(c => c.matricula === mat)) return alert('Matrícula já cadastrada.');
-      state.colaboradores.push({ matricula: mat, nome, ativo: true, abs: 0 });
-      saveState();
-      document.getElementById('novoColabMat').value = '';
-      document.getElementById('novoColabNome').value = '';
-      renderGestorAcessos();
-    }
-
-    function inativarColab(mat) {
-      const c = state.colaboradores.find(x => x.matricula === mat);
-      if (c) { c.ativo = !c.ativo; saveState(); renderGestorAcessos(); renderGestorPDI(); }
-    }
-
-    function salvarGestor() {
-      if (!currentUser.data.master) return;
-      const nome = document.getElementById('novoGestorNome').value.trim();
-      const senha = document.getElementById('novoGestorSenha').value.trim();
-      if (!nome || !senha) return alert('Informe nome e senha.');
-      const existing = state.gestores.find(g => g.nome.toLowerCase() === nome.toLowerCase());
-      if (existing) {
-        existing.senha = senha;
-      } else {
-        state.gestores.push({ nome, senha, master: false });
+        document.getElementById('opTabelaBody').innerHTML = meus.map(l => {
+          let prodCell = '—';
+          if (l.procTipo === 'produtiva' && l.metaHora > 0) {
+            const p = (l.qtd / (l.horas * l.metaHora)) * 100;
+            prodCell = `<strong style="color:${p >= 87 ? '#047857' : '#dc2626'}">${p.toFixed(1)}%</strong>`;
+          } else if (l.procTipo === 'neutra') {
+            prodCell = '<strong style="color:#0369a1;">Neutra (Café)</strong>';
+          } else {
+            prodCell = '<strong style="color:#4338ca;">Abonada</strong>';
+          }
+          return `
+            <tr>
+              <td>${l.data}</td>
+              <td>${l.inicio} - ${l.fim}</td>
+              <td><strong>${l.horas.toFixed(2)}h</strong></td>
+              <td>${l.procNome}</td>
+              <td>${l.procTipo === 'produtiva' ? l.qtd : '—'}</td>
+              <td>${prodCell}</td>
+              <td>${l.foraPro ? 'Extra FDS/Fer.' : 'Válido PRÓ'}</td>
+            </tr>
+          `;
+        }).join('');
       }
-      saveState();
-      document.getElementById('novoGestorNome').value = '';
-      document.getElementById('novoGestorSenha').value = '';
-      renderGestorAcessos();
-    }
 
-    function renderGestorAcessos() {
-      document.getElementById('listaColaboradores').innerHTML = state.colaboradores.map(c => `
-        <div class="py-2 flex items-center justify-between">
-          <span><strong>${c.matricula}</strong> — ${c.nome}</span>
-          <button onclick="inativarColab('${c.matricula}')" class="px-2 py-0.5 rounded font-bold ${c.ativo ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-            ${c.ativo ? 'Ativo' : 'Bloqueado'}
-          </button>
-        </div>
-      `).join('');
+      function switchGestorTab(tab) {
+        document.querySelectorAll('.gnav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-gtab') === tab);
+        });
+        ['rastreio', 'pro', 'ocorrencias', 'metas', 'pdi', 'acessos'].forEach(t => {
+          document.getElementById('gPanel-' + t).classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'rastreio') renderGestorRastreio();
+        if (tab === 'pro') renderGestorPro();
+        if (tab === 'ocorrencias') renderGestorOcorrencias();
+        if (tab === 'metas') renderGestorMetas();
+        if (tab === 'pdi') renderGestorPDI();
+        if (tab === 'acessos') renderGestorAcessos();
+      }
 
-      document.getElementById('listaGestores').innerHTML = state.gestores.map(g => `
-        <div class="py-2 flex items-center justify-between">
-          <span><strong>${g.nome}</strong> ${g.master ? '(Admin Master)' : ''}</span>
-          <span class="font-mono text-slate-500">${g.senha}</span>
-        </div>
-      `).join('');
-    }
+      function initGestorView() {
+        const opts = state.colaboradores.map(c => `<option value="${c.matricula}">${c.matricula} - ${c.nome}</option>`).join('');
+        document.getElementById('filtroColabRastreio').innerHTML = `<option value="TODOS">Todos os colaboradores</option>` + opts;
+        document.getElementById('ocColab').innerHTML = opts;
+        document.getElementById('pdiColab').innerHTML = opts;
+        document.getElementById('deslColab').innerHTML = opts;
+        document.getElementById('ocData').value = todayISO();
+        document.getElementById('deslData').value = todayISO();
+        document.getElementById('boxGestoresMaster').classList.toggle('hidden', !currentUser.data.master);
+        switchGestorTab('rastreio');
+      }
+
+      function renderGestorRastreio() {
+        const filtro = document.getElementById('filtroColabRastreio').value;
+        const lista = filtro === 'TODOS' ? state.lancamentos : state.lancamentos.filter(l => l.matricula === filtro);
+        const tbody = document.getElementById('gestorRastreioBody');
+        tbody.innerHTML = lista.map(l => {
+          const prodTxt = l.procTipo === 'produtiva' && l.metaHora > 0
+            ? `${((l.qtd / (l.horas * l.metaHora)) * 100).toFixed(1)}%`
+            : (l.procTipo === 'neutra' ? 'Café (Neutra)' : 'Abonada');
+          return `
+            <tr>
+              <td>${l.data}</td>
+              <td><strong>${l.colaborador}</strong></td>
+              <td>${l.inicio} - ${l.fim}</td>
+              <td>${l.horas.toFixed(2)}h</td>
+              <td>${l.procNome}</td>
+              <td>${l.procTipo === 'produtiva' ? l.qtd : '—'}</td>
+              <td><strong>${prodTxt}</strong></td>
+              <td>${l.foraPro ? 'Fora PRÓ' : 'Computado PRÓ'}</td>
+              <td style="text-align:right;"><button type="button" class="link-btn btn-del-lanc" data-id="${l.id}" style="color:#dc2626; font-weight:700;">Apagar</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.btn-del-lanc').forEach(b => {
+          b.addEventListener('click', function() {
+            if (!confirm('Apagar este lançamento para o colaborador relançar?')) return;
+            state.lancamentos = state.lancamentos.filter(x => x.id !== b.getAttribute('data-id'));
+            saveState();
+            renderGestorRastreio();
+          });
+        });
+      }
+
+      function calcularResumoPro() {
+        return state.colaboradores.filter(c => c.ativo).map(c => {
+          const regs = state.lancamentos.filter(l => l.matricula === c.matricula);
+          let hProd = 0, hEsp = 0, hNeutras = 0, hExtra = 0;
+          regs.forEach(l => {
+            if (l.foraPro) { hExtra += l.horas; return; }
+            if (l.procTipo === 'produtiva') {
+              hProd += l.horas;
+              if (l.metaHora > 0) hEsp += (l.qtd / l.metaHora);
+            } else {
+              hNeutras += l.horas;
+            }
+          });
+          const prodPct = hProd > 0 ? (hEsp / hProd) * 100 : 0;
+          const oc = getActiveOcorrencia(c.matricula);
+          let status = 'ELEGÍVEL';
+          let premio = 0;
+          if (oc) status = `INELEGÍVEL (Até ${oc.ate})`;
+          else if (c.abs > 2.5) status = 'INELEGÍVEL (ABS > 2,5%)';
+          else if (prodPct < 87) status = 'INELEGÍVEL (Meta < 87%)';
+          else premio = c.abs < 2.0 ? 150 : 75;
+          return { ...c, hProd, hNeutras, hExtra, prodPct, oc, status, premio };
+        });
+      }
+
+      function renderGestorPro() {
+        const resumo = calcularResumoPro();
+        const tbody = document.getElementById('gestorProBody');
+        tbody.innerHTML = resumo.map(r => `
+          <tr>
+            <td>${r.matricula}</td>
+            <td><strong>${r.nome}</strong></td>
+            <td>${r.hProd.toFixed(2)}h</td>
+            <td>${r.hNeutras.toFixed(2)}h</td>
+            <td>${r.hExtra.toFixed(2)}h</td>
+            <td><strong style="color:${r.prodPct >= 87 ? '#047857' : '#dc2626'}">${r.prodPct.toFixed(1)}%</strong></td>
+            <td><input type="number" step="0.1" class="abs-input" data-mat="${r.matricula}" value="${r.abs}" style="width:72px;" /></td>
+            <td>${r.oc ? 'Até ' + r.oc.ate : 'Nenhuma'}</td>
+            <td><strong style="color:${r.premio > 0 ? '#047857' : '#dc2626'}">${r.status}</strong></td>
+            <td><strong>R$ ${r.premio.toFixed(2).replace('.', ',')}</strong></td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.abs-input').forEach(inp => {
+          inp.addEventListener('change', function() {
+            const c = state.colaboradores.find(x => x.matricula === inp.getAttribute('data-mat'));
+            if (c) { c.abs = Number(inp.value || 0); saveState(); renderGestorPro(); }
+          });
+        });
+      }
+
+      function renderGestorOcorrencias() {
+        const tbody = document.getElementById('gestorOcorrenciasBody');
+        tbody.innerHTML = state.ocorrencias.map(o => `
+          <tr>
+            <td><strong>${o.nome}</strong></td>
+            <td>${o.tipo}</td>
+            <td>${o.data}</td>
+            <td><strong>${o.ate}</strong></td>
+            <td>${o.motivo}</td>
+            <td style="text-align:right;"><button type="button" class="link-btn btn-rm-oc" data-id="${o.id}" style="color:#dc2626; font-weight:700;">Remover</button></td>
+          </tr>
+        `).join('');
+        tbody.querySelectorAll('.btn-rm-oc').forEach(b => {
+          b.addEventListener('click', function() {
+            state.ocorrencias = state.ocorrencias.filter(x => x.id !== b.getAttribute('data-id'));
+            saveState();
+            renderGestorOcorrencias();
+          });
+        });
+      }
+
+      function renderGestorMetas() {
+        const tbody = document.getElementById('gestorMetasBody');
+        tbody.innerHTML = state.processos.map(p => `
+          <tr>
+            <td><strong>${p.nome}</strong></td>
+            <td>${p.tipo === 'produtiva' ? 'Produtiva' : (p.tipo === 'neutra' ? 'Pausa Café (Neutra)' : 'Abonada')}</td>
+            <td>${p.tipo === 'produtiva' ? p.metaHora + '/h' : '—'}</td>
+            <td><strong>${p.tipo === 'produtiva' ? (p.metaHora * 0.87).toFixed(1) + '/h' : '—'}</strong></td>
+            <td style="text-align:right;"><button type="button" class="link-btn btn-rm-proc" data-id="${p.id}" style="color:#dc2626; font-weight:700;">Excluir</button></td>
+          </tr>
+        `).join('');
+        tbody.querySelectorAll('.btn-rm-proc').forEach(b => {
+          b.addEventListener('click', function() {
+            state.processos = state.processos.filter(x => x.id !== b.getAttribute('data-id'));
+            saveState();
+            renderGestorMetas();
+          });
+        });
+      }
+
+      function toggleColabStatus(mat) {
+        const c = state.colaboradores.find(x => x.matricula === mat);
+        if (c) { c.ativo = !c.ativo; saveState(); renderGestorAcessos(); renderGestorPDI(); }
+      }
+
+      function renderGestorPDI() {
+        document.getElementById('listaPDI').innerHTML = state.pdis.map(p => `
+          <div style="padding:10px; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; font-size:12px;">
+            <strong>${p.nome}</strong> <span style="color:#94a3b8;">(${p.data})</span>
+            <div style="color:#475569; margin-top:4px;">${p.foco}</div>
+          </div>
+        `).join('');
+
+        const boxD = document.getElementById('listaDesligamentos');
+        boxD.innerHTML = state.desligamentos.map(d => `
+          <div style="padding:10px; border:1px solid #fecdd3; border-radius:10px; background:#fff1f2; font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong style="color:#881337;">${d.nome} — ${d.data}</strong>
+              <div style="color:#be123c;">${d.motivo}</div>
+            </div>
+            <button type="button" class="btn-sm btn-danger btn-inativar-desl" data-mat="${d.matricula}">Inativar</button>
+          </div>
+        `).join('');
+        boxD.querySelectorAll('.btn-inativar-desl').forEach(b => {
+          b.addEventListener('click', function() { toggleColabStatus(b.getAttribute('data-mat')); });
+        });
+      }
+
+      function renderGestorAcessos() {
+        const boxC = document.getElementById('listaColaboradores');
+        boxC.innerHTML = state.colaboradores.map(c => `
+          <div style="padding:8px 0; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+            <span><strong>${c.matricula}</strong> — ${c.nome}</span>
+            <button type="button" class="btn-sm btn-toggle-colab ${c.ativo ? 'btn-green' : ''}" data-mat="${c.matricula}" style="${c.ativo ? '' : 'background:#e2e8f0; color:#475569;'}">
+              ${c.ativo ? 'Ativo' : 'Bloqueado'}
+            </button>
+          </div>
+        `).join('');
+        boxC.querySelectorAll('.btn-toggle-colab').forEach(b => {
+          b.addEventListener('click', function() { toggleColabStatus(b.getAttribute('data-mat')); });
+        });
+
+        document.getElementById('listaGestores').innerHTML = state.gestores.map(g => `
+          <div style="padding:8px 0; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+            <span><strong>${g.nome}</strong> ${g.master ? '(Admin Master)' : ''}</span>
+            <span style="color:#64748b;">${g.senha}</span>
+          </div>
+        `).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('btnTabOp').addEventListener('click', function() { switchLoginTab('operador'); });
+        document.getElementById('btnTabGestor').addEventListener('click', function() { switchLoginTab('gestor'); });
+        document.getElementById('btnEntrarOperador').addEventListener('click', loginOperador);
+        document.getElementById('btnEntrarGestor').addEventListener('click', loginGestor);
+
+        document.querySelectorAll('.btn-reset-base').forEach(b => {
+          b.addEventListener('click', resetBase);
+        });
+
+        document.getElementById('opProcesso').addEventListener('change', toggleQtdField);
+        document.getElementById('btnSalvarLancamento').addEventListener('click', salvarLancamentoOperador);
+        document.getElementById('filtroColabRastreio').addEventListener('change', renderGestorRastreio);
+        document.getElementById('proDiasUteis').addEventListener('change', renderGestorPro);
+
+        document.querySelectorAll('.gnav-btn').forEach(btn => {
+          btn.addEventListener('click', function() { switchGestorTab(btn.getAttribute('data-gtab')); });
+        });
+
+        document.getElementById('btnAddOcorrencia').addEventListener('click', function() {
+          const mat = document.getElementById('ocColab').value;
+          const tipo = document.getElementById('ocTipo').value;
+          const data = document.getElementById('ocData').value;
+          const motivo = document.getElementById('ocMotivo').value.trim();
+          if (!data || !motivo) return alert('Informe a data e o motivo.');
+          const colab = state.colaboradores.find(c => c.matricula === mat);
+          const [y, m, d] = data.split('-').map(Number);
+          const dtAte = new Date(y, m - 1, d);
+          dtAte.setDate(dtAte.getDate() + 180);
+          const ate = dtAte.toISOString().split('T')[0];
+          state.ocorrencias.unshift({ id: 'OC' + Date.now(), matricula: mat, nome: colab.nome, tipo, data, ate, motivo });
+          saveState();
+          document.getElementById('ocMotivo').value = '';
+          renderGestorOcorrencias();
+        });
+
+        document.getElementById('btnAddProcesso').addEventListener('click', function() {
+          const nome = document.getElementById('metaNome').value.trim();
+          const tipo = document.getElementById('metaTipo').value;
+          const metaHora = Number(document.getElementById('metaHora').value || 0);
+          if (!nome) return alert('Informe o nome da atividade.');
+          state.processos.push({ id: 'p' + Date.now(), nome, tipo, metaHora: tipo === 'produtiva' ? metaHora : 0 });
+          saveState();
+          document.getElementById('metaNome').value = '';
+          document.getElementById('metaHora').value = '';
+          renderGestorMetas();
+        });
+
+        document.getElementById('btnAddPDI').addEventListener('click', function() {
+          const mat = document.getElementById('pdiColab').value;
+          const foco = document.getElementById('pdiFoco').value.trim();
+          if (!foco) return;
+          const colab = state.colaboradores.find(c => c.matricula === mat);
+          state.pdis.unshift({ id: 'PDI' + Date.now(), nome: colab.nome, foco, data: todayISO() });
+          saveState();
+          document.getElementById('pdiFoco').value = '';
+          renderGestorPDI();
+        });
+
+        document.getElementById('btnAddDesligamento').addEventListener('click', function() {
+          const mat = document.getElementById('deslColab').value;
+          const data = document.getElementById('deslData').value;
+          const motivo = document.getElementById('deslMotivo').value.trim();
+          if (!motivo) return;
+          const colab = state.colaboradores.find(c => c.matricula === mat);
+          state.desligamentos.unshift({ id: 'D' + Date.now(), matricula: mat, nome: colab.nome, data, motivo });
+          saveState();
+          document.getElementById('deslMotivo').value = '';
+          renderGestorPDI();
+        });
+
+        document.getElementById('btnCadColaborador').addEventListener('click', function() {
+          const mat = document.getElementById('novoColabMat').value.trim();
+          const nome = document.getElementById('novoColabNome').value.trim();
+          if (!mat || !nome) return alert('Preencha matrícula e nome.');
+          if (state.colaboradores.some(c => c.matricula === mat)) return alert('Matrícula já cadastrada.');
+          state.colaboradores.push({ matricula: mat, nome, ativo: true, abs: 0 });
+          saveState();
+          document.getElementById('novoColabMat').value = '';
+          document.getElementById('novoColabNome').value = '';
+          renderGestorAcessos();
+        });
+
+        document.getElementById('btnSalvarGestor').addEventListener('click', function() {
+          if (!currentUser || !currentUser.data.master) return;
+          const nome = document.getElementById('novoGestorNome').value.trim();
+          const senha = document.getElementById('novoGestorSenha').value.trim();
+          if (!nome || !senha) return alert('Informe nome e senha.');
+          const existing = state.gestores.find(g => g.nome.trim().toLowerCase() === nome.toLowerCase());
+          if (existing) existing.senha = senha;
+          else state.gestores.push({ nome, senha, master: false });
+          saveState();
+          document.getElementById('novoGestorNome').value = '';
+          document.getElementById('novoGestorSenha').value = '';
+          renderGestorAcessos();
+        });
+
+        document.getElementById('btnCopiarSheets').addEventListener('click', function() {
+          const resumo = calcularResumoPro();
+          const linhas = resumo.map(r =>
+            `${r.nome}	${r.hProd.toFixed(2).replace('.', ',')}	${r.prodPct.toFixed(1).replace('.', ',')}	${r.abs.toFixed(2).replace('.', ',')}	${r.status}	${r.premio}`
+          ).join('
+');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(linhas);
+          }
+          alert('Dados copiados! Cole na planilha do Google Sheets.');
+        });
+
+        document.getElementById('btnBaixarCSV').addEventListener('click', function() {
+          const resumo = calcularResumoPro();
+          const header = 'Matricula;Colaborador;Horas_Uteis;Abonadas_Cafe;Extra_FDS;Produtividade_Pct;ABS_Pct;Status_PRO;Premio_BRL
+';
+          const rows = resumo.map(r =>
+            `${r.matricula};${r.nome};${r.hProd.toFixed(2)};${r.hNeutras.toFixed(2)};${r.hExtra.toFixed(2)};${r.prodPct.toFixed(1)}%;${r.abs.toFixed(2)}%;${r.status};${r.premio}`
+          ).join('
+');
+          const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'apuracao-pro-innovasell.csv';
+          a.click();
+        });
+      });
+    })();
   </script>
 </body>
 </html>
