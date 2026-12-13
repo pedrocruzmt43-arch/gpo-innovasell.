@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { background: #eef2f6; color: #0f172a; min-height: 100vh; padding: 14px; }
-    .shell { max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); overflow: hidden; }
+    .shell { max-width: 1120px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); overflow: hidden; }
     .header-app { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; }
     .brand-box { display: flex; flex-direction: column; }
     .brand-title { font-size: 20px; font-weight: 900; color: #6b21a8; letter-spacing: 0.5px; line-height: 1.1; }
@@ -26,7 +26,7 @@
     label { display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin: 10px 0 5px; }
     .filtros-grid label { margin-top: 0; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; color: #0f172a; }
-    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
     input:focus, select:focus, textarea:focus { outline: 2px solid #16a34a; border-color: #16a34a; }
 
     .btn { width: 100%; padding: 12px 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 12px; color: #fff; background: #16a34a; }
@@ -37,7 +37,7 @@
     .btn-blue:hover { background: #0369a1; }
     .btn-red { background: #dc2626; }
     .btn-red:hover { background: #b91c1c; }
-    .btn-sm { width: auto; margin-top: 0; padding: 6px 10px; font-size: 12px; border-radius: 8px; display: inline-block; }
+    .btn-sm { width: auto; margin-top: 0; padding: 7px 11px; font-size: 12px; border-radius: 8px; display: inline-block; }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
@@ -173,7 +173,7 @@
         <!-- ABA 1: LANÇAMENTOS / BASE NUVEM -->
         <div id="sec_lancamentos">
           <div class="info-box">
-            <strong>Base Nuvem &amp; Lançamentos:</strong> Revise os lançamentos do dia ou mês, copie com <strong>Ctrl+V</strong> ou baixe o <strong>CSV</strong> para lançar na planilha <strong>Innovasell - Matriz Nuvem (Lançamentos GPO) V2</strong>.
+            <strong>Base Nuvem &amp; Lançamentos:</strong> Revise os lançamentos pendentes, copie com <strong>Ctrl+V</strong> ou baixe o <strong>CSV</strong> para lançar na planilha <strong>Innovasell - Matriz Nuvem (Lançamentos GPO) V2</strong>. Os já copiados/baixados/enviados ficam ocultos para não pegar de novo.
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="lancCountLabel" style="font-size:13px; font-weight:700; color:#334155;">0 lançamento(s)</span>
@@ -223,10 +223,10 @@
           </div>
         </div>
 
-        <!-- ABA 3: EQUIPE (ADICIONAR, EDITAR, ATIVAR/INATIVAR, EXCLUIR) -->
+        <!-- ABA 3: EQUIPE -->
         <div id="sec_equipe" class="hidden">
           <div class="info-box">
-            <strong>Gestão de Equipe:</strong> Adicione novos colaboradores, edite matrícula/nome, altere <strong>Ativo / Inativo</strong> ou remova cadastros incorretos.
+            <strong>Gestão de Equipe:</strong> Adicione novos colaboradores, edite matrícula/nome, altere <strong>Ativo / Inativo</strong> ou exclua cadastros.
           </div>
           <div class="row-2">
             <div>
@@ -254,7 +254,7 @@
           </div>
         </div>
 
-        <!-- ABA 4: FALTAS & ATRASOS (ABS 0-100%, BASE 08:00-17:00) -->
+        <!-- ABA 4: FALTAS & ATRASOS -->
         <div id="sec_abs" class="hidden">
           <div class="info-box">
             <strong>Faltas &amp; Atrasos (Turno Base 08:00–17:00 | ABS de 0% a 100%):</strong> Configure os <strong>dias úteis do mês</strong> (ex.: 21 dias úteis x 8,0h = 168,00h; limite de 2,5% = 4,20h). Lance <strong>Atraso</strong> (informando a hora de entrada após 08:00), <strong>Falta</strong> ou <strong>Atestado</strong>.
@@ -306,7 +306,7 @@
           <div id="listaAbsCards"></div>
         </div>
 
-        <!-- ABA 5: ADVERTÊNCIAS & ERROS (RNCs + 3x RNC = ADVERTÊNCIA + 6 MESES FORA DO PRÓ) -->
+        <!-- ABA 5: ADVERTÊNCIAS & ERROS -->
         <div id="sec_ocorrencias" class="hidden">
           <div class="info-box">
             <strong>Advertências &amp; Erros (RNCs):</strong> 1 Advertência (verbal ou escrita) ou o acúmulo de <strong>3 RNCs</strong> gera bloqueio de <strong>6 meses (180 dias)</strong> no PRÓ.
@@ -437,11 +437,14 @@
       feedbacks: [],
       desligamentos: []
     };
+
     const APPS_SCRIPT_TEMPLATE = 'function doGet(e) { const ss = SpreadsheetApp.getActiveSpreadsheet(); const sh = ss.getSheetByName(\'Base_Nuvem\') || ss.getSheetByName(\'PRO\') || ss.getSheets()[0]; return ContentService.createTextOutput(JSON.stringify({ ok: true, linhas: Math.max(0, sh.getLastRow() - 1) })).setMimeType(ContentService.MimeType.JSON); }';
+
     let db = loadDb();
     let currentUser = null;
     let currentGestorTab = 'lancamentos';
     let editingMatOriginal = null;
+
     function loadDb() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -455,9 +458,11 @@
         return JSON.parse(JSON.stringify(DEFAULT_DB));
       }
     }
+
     function saveDb() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
     }
+
     async function postWebhook(destino, payload) {
       const url = destino === 'nuvem' ? (db.config.urlNuvem || '').trim() : (db.config.urlPro || '').trim();
       if (!url) return false;
@@ -466,26 +471,32 @@
         return true;
       } catch (e) { return false; }
     }
+
     function todayISO() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
+
     function currentMonth() { return todayISO().slice(0, 7); }
+
     function fmtDateBR(iso) {
       if (!iso || !iso.includes('-')) return iso || '';
       const p = iso.split('-');
       return p[2] + '/' + p[1] + '/' + p[0];
     }
+
     function addDaysISO(iso, days) {
       const p = iso.split('-').map(Number);
       const dt = new Date(p[0], p[1] - 1, p[2]);
       dt.setDate(dt.getDate() + days);
       return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
     }
+
     function getMonthParams(mes) {
       const key = (!mes || mes === 'TODOS') ? currentMonth() : mes;
       return db.parametrosMes[key] || { diasUteis: 21, horasDia: 8 };
     }
+
     function switchLoginTab(mode) {
       document.getElementById('loginTabOp').className = mode === 'op' ? 'tab-btn active' : 'tab-btn';
       document.getElementById('loginTabGe').className = mode === 'ge' ? 'tab-btn active' : 'tab-btn';
@@ -494,6 +505,7 @@
       document.getElementById('errLoginOp').textContent = '';
       document.getElementById('errLoginGe').textContent = '';
     }
+
     function loginOperador() {
       const mat = (document.getElementById('opMatInput').value || '').trim();
       const found = db.colaboradores.find(c => String(c.matricula).trim() === mat && c.ativo !== false);
@@ -502,6 +514,7 @@
       currentUser = { tipo: 'op', dados: found };
       renderApp();
     }
+
     function loginGestor() {
       const nomeRaw = (document.getElementById('geNomeInput').value || '').trim();
       const senha = (document.getElementById('geSenhaInput').value || '').trim();
@@ -515,12 +528,14 @@
       currentGestorTab = 'lancamentos';
       renderApp();
     }
+
     function logoutUser() {
       currentUser = null;
       document.getElementById('opMatInput').value = '';
       document.getElementById('geSenhaInput').value = '';
       renderApp();
     }
+
     function getDisciplina(mat) {
       const hoje = todayISO();
       const lista = db.ocorrencias.filter(o => o.matricula === mat);
@@ -528,6 +543,7 @@
       const rncs = lista.filter(o => !o.geraBloqueio);
       return { bloqueado: Boolean(bloqueio), ate: bloqueio ? bloqueio.ate : '', motivo: bloqueio ? bloqueio.tipo : '', qtdRnc: rncs.length };
     }
+
     function populateMonthFilter() {
       const setMeses = new Set([currentMonth()]);
       db.lancamentos.forEach(x => x.data && setMeses.add(x.data.slice(0, 7)));
@@ -541,6 +557,7 @@
       sel.innerHTML = ordenados.map(m => '<option value="' + m + '">' + m + '</option>').join('') + '<option value="TODOS">Todos os meses</option>';
       sel.value = (prev && Array.from(sel.options).some(o => o.value === prev)) ? prev : currentMonth();
     }
+
     function populateColabSelectors() {
       const opts = db.colaboradores.map(c => '<option value="' + c.matricula + '">' + c.matricula + ' - ' + c.nome + (c.ativo ? '' : ' (Inativo)') + '</option>').join('');
       const prevFiltro = document.getElementById('filterColab').value;
@@ -553,6 +570,7 @@
         if (oldVal && Array.from(el.options).some(o => o.value === oldVal)) el.value = oldVal;
       });
     }
+
     function renderApp() {
       const topArea = document.getElementById('topUserArea');
       document.getElementById('viewLogin').className = currentUser ? 'hidden' : '';
@@ -583,12 +601,14 @@
         switchGestorTab(currentGestorTab);
       }
     }
+
     function toggleOpQtd() {
       const at = db.atividades.find(a => a.id === document.getElementById('opAtivSelect').value);
       const inp = document.getElementById('opQtdInput');
       inp.disabled = !at || at.tipo !== 'produtiva';
       if (inp.disabled) inp.value = '';
     }
+
     function calcHoursInterval(ini, fim) {
       const p1 = (ini || '08:00').split(':').map(Number);
       const p2 = (fim || '08:00').split(':').map(Number);
@@ -599,6 +619,7 @@
       if (t1 < 12 && t2 > 13) diff -= 1;
       return Math.max(0, Number(diff.toFixed(2)));
     }
+
     async function lancarHojeOperador() {
       const data = todayISO();
       const ini = document.getElementById('opHoraIni').value;
@@ -617,6 +638,7 @@
       document.getElementById('opQtdInput').value = '';
       renderOperadorToday();
     }
+
     function renderOperadorToday() {
       const hoje = todayISO();
       const meus = db.lancamentos.filter(l => l.matricula === currentUser.dados.matricula && l.data === hoje);
@@ -629,6 +651,7 @@
       document.getElementById('opSumExtra').textContent = hExt.toFixed(2).replace('.', ',') + 'h';
       document.getElementById('opTodayRows').innerHTML = meus.map(l => { const p = (l.tipo === 'produtiva' && l.meta > 0) ? ((l.qtd / (l.horas * l.meta)) * 100).toFixed(0) + '%' : l.tipo; return '<tr><td>' + l.ini + '-' + l.fim + '</td><td>' + l.horas.toFixed(2) + 'h</td><td>' + l.atividade + '</td><td>' + (l.tipo === 'produtiva' ? l.qtd : '-') + '</td><td>' + p + '</td></tr>'; }).join('');
     }
+
     function switchGestorTab(tab) {
       currentGestorTab = tab;
       const tabs = ['lancamentos', 'apuracao', 'equipe', 'abs', 'ocorrencias', 'feedbacks', 'desligamentos', 'planilhas'];
@@ -636,8 +659,10 @@
       document.getElementById('gestorFilters').style.display = tab === 'planilhas' ? 'none' : 'grid';
       refreshGestorView();
     }
+
     function matchMonth(item) { const mes = document.getElementById('filterMes').value; if (!mes || mes === 'TODOS') return true; return item.data && item.data.startsWith(mes); }
     function matchColab(item) { const mat = document.getElementById('filterColab').value; if (!mat || mat === 'TODOS') return true; return item.matricula === mat; }
+
     function refreshGestorView() {
       const mes = document.getElementById('filterMes').value;
       const p = getMonthParams(mes);
@@ -653,15 +678,20 @@
       if (currentGestorTab === 'feedbacks') renderFeedbacks();
       if (currentGestorTab === 'desligamentos') renderDesligamentos();
     }
+
     function getFilteredLancamentos() { return db.lancamentos.filter(l => !l.enviadoNuvem && matchMonth(l) && matchColab(l)); }
+
     function marcarEnviadosNuvem(lista) { const ids = new Set(lista.map(x => x.id)); db.lancamentos.forEach(l => { if (ids.has(l.id)) l.enviadoNuvem = true; }); saveDb(); }
+
     function renderLancamentos() {
       const lista = getFilteredLancamentos();
       const totalEnviados = db.lancamentos.filter(l => l.enviadoNuvem).length;
       document.getElementById('lancCountLabel').textContent = lista.length + ' pendente(s) para Base Nuvem (' + totalEnviados + ' já lançado(s) e ocultado(s) para não pegar de novo)';
-      document.getElementById('tbodyLancamentos').innerHTML = lista.map(l => '<tr><td>' + fmtDateBR(l.data) + '</td><td>' + l.matricula + '</td><td>' + l.nome + '</td><td>' + l.ini + '-' + l.fim + '</td><td>' + l.horas.toFixed(2) + 'h</td><td>' + l.atividade + '</td><td>' + l.qtd + '</td><td><button type="button" class="btn btn-sm btn-red" onclick="deleteLanc(\'' + l.id + '\')">Excluir</button></td></tr>').join('');
+      document.getElementById('tbodyLancamentos').innerHTML = lista.map(l => '<tr><td>' + fmtDateBR(l.data) + '</td><td>' + l.matricula + '</td><td>' + l.nome + '</td><td>' + l.ini + '-' + l.fim + '</td><td>' + l.horas.toFixed(2) + 'h</td><td>' + l.atividade + '</td><td>' + l.qtd + '</td><td><button type="button" class="btn btn-sm btn-red" onclick="deleteLanc('' + l.id + '')">Excluir</button></td></tr>').join('');
     }
+
     function deleteLanc(id) { db.lancamentos = db.lancamentos.filter(l => l.id !== id); saveDb(); populateMonthFilter(); renderLancamentos(); }
+
     function copiarBaseNuvem() {
       const lista = getFilteredLancamentos();
       if (!lista.length) return alert('Sem lançamentos pendentes no filtro atual.');
@@ -673,6 +703,7 @@
       renderLancamentos();
       document.getElementById('msgLancamentos').textContent = 'Copiado (' + lista.length + ' linhas) e marcado como enviado para não pegar de novo.';
     }
+
     function baixarCsvBaseNuvem() {
       const lista = getFilteredLancamentos();
       if (!lista.length) return alert('Sem lançamentos pendentes no filtro atual.');
@@ -687,11 +718,13 @@
       renderLancamentos();
       document.getElementById('msgLancamentos').textContent = 'CSV baixado e lançamentos marcados como enviados para não pegar de novo.';
     }
+
     function backupELimparBase() {
       if (!db.lancamentos.length) return alert('A base local já está vazia.');
       baixarCsvBaseNuvem();
       if (confirm('Deseja limpar os lançamentos da base local após baixar o CSV?')) { db.lancamentos = []; saveDb(); populateMonthFilter(); renderLancamentos(); }
     }
+
     function salvarParametroMes() {
       const mesSel = document.getElementById('filterMes').value;
       const key = (!mesSel || mesSel === 'TODOS') ? currentMonth() : mesSel;
@@ -701,11 +734,13 @@
       saveDb();
       refreshGestorView();
     }
+
     function toggleAbsInputs() {
       const tipo = document.getElementById('absTipoSel').value;
       document.getElementById('boxHoraEntrada').className = tipo === 'ATRASO' ? '' : 'hidden';
       document.getElementById('boxHorasAbs').className = (tipo === 'ATESTADO' || tipo === 'AJUSTE') ? '' : 'hidden';
     }
+
     function calcAbsMesColab(mat, mes) {
       const p = getMonthParams(mes);
       const horasPrev = p.diasUteis * p.horasDia;
@@ -714,6 +749,7 @@
       const pctAbs = horasPrev > 0 ? Math.min(100, (horasAbs / horasPrev) * 100) : 0;
       return { horasPrev: horasPrev, horasAbs: horasAbs, pctAbs: pctAbs, evs: evs };
     }
+
     async function registrarAbs() {
       const mat = document.getElementById('absColabSel').value;
       const data = document.getElementById('absDataInp').value || todayISO();
@@ -731,12 +767,15 @@
       populateMonthFilter();
       renderAbs();
     }
+
     function deleteAbs(id) { db.eventosAbs = db.eventosAbs.filter(e => e.id !== id); saveDb(); populateMonthFilter(); renderAbs(); }
+
     function renderAbs() {
       const mes = document.getElementById('filterMes').value;
       const lista = db.eventosAbs.filter(e => matchMonth(e) && matchColab(e));
-      document.getElementById('listaAbsCards').innerHTML = lista.map(e => { const calc = calcAbsMesColab(e.matricula, mes); const estoura = calc.pctAbs > 2.5; return '<div class="list-card ' + (estoura ? 'alert' : '') + '"><div><strong>' + e.nome + '</strong> (' + fmtDateBR(e.data) + ') — ' + e.detalhe + '<br/>ABS no período: <strong>' + calc.pctAbs.toFixed(2) + '%</strong> (' + calc.horasAbs.toFixed(2) + 'h / ' + calc.horasPrev.toFixed(1) + 'h) — <span class="' + (estoura ? 'badge-no' : 'badge-ok') + '">' + (estoura ? 'ACIMA DE 2,5% (PERDE PRÓ)' : '≤ 2,5% (OK)') + '</span></div><button type="button" class="btn btn-sm btn-red" onclick="deleteAbs(\'' + e.id + '\')">Excluir</button></div>'; }).join('');
+      document.getElementById('listaAbsCards').innerHTML = lista.map(e => { const calc = calcAbsMesColab(e.matricula, mes); const estoura = calc.pctAbs > 2.5; return '<div class="list-card ' + (estoura ? 'alert' : '') + '"><div><strong>' + e.nome + '</strong> (' + fmtDateBR(e.data) + ') — ' + e.detalhe + '<br/>ABS no período: <strong>' + calc.pctAbs.toFixed(2) + '%</strong> (' + calc.horasAbs.toFixed(2) + 'h / ' + calc.horasPrev.toFixed(1) + 'h) — <span class="' + (estoura ? 'badge-no' : 'badge-ok') + '">' + (estoura ? 'ACIMA DE 2,5% (PERDE PRÓ)' : '≤ 2,5% (OK)') + '</span></div><button type="button" class="btn btn-sm btn-red" onclick="deleteAbs('' + e.id + '')">Excluir</button></div>'; }).join('');
     }
+
     function buildApuracaoRows() {
       const mes = document.getElementById('filterMes').value;
       const p = getMonthParams(mes);
@@ -759,9 +798,11 @@
         return { matricula: c.matricula, nome: c.nome, horasPrev: horasPrev, hProd: hProd, absLabel: abs.pctAbs.toFixed(2) + '% (' + abs.horasAbs.toFixed(2) + 'h)', pctProd: pctProd, ocLabel: disc.bloqueado ? ('6M até ' + fmtDateBR(disc.ate)) : (disc.qtdRnc + '/3 RNC'), status: status, elegivel: elegivel, premio: premio };
       });
     }
+
     function renderApuracao() {
       document.getElementById('tbodyApuracao').innerHTML = buildApuracaoRows().map(r => '<tr><td>' + r.nome + '</td><td>' + r.horasPrev.toFixed(1) + 'h</td><td>' + r.hProd.toFixed(2) + 'h</td><td>' + r.absLabel + '</td><td><strong>' + r.pctProd.toFixed(1) + '%</strong></td><td>' + r.ocLabel + '</td><td><span class="' + (r.elegivel ? 'badge-ok' : 'badge-no') + '">' + r.status + '</span></td><td><strong>R$ ' + r.premio + '</strong></td></tr>').join('');
     }
+
     function copiarApuracaoPro() {
       const rows = buildApuracaoRows();
       if (!rows.length) return alert('Sem dados para copiar.');
@@ -770,6 +811,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText([cab].concat(lin).join('\n')).catch(() => {});
       document.getElementById('msgApuracao').textContent = 'Apuração copiada. Use Ctrl+V na planilha Produtividade e PRO V2.';
     }
+
     function baixarCsvApuracaoPro() {
       const rows = buildApuracaoRows();
       if (!rows.length) return alert('Sem dados para exportar.');
@@ -782,6 +824,7 @@
       a.click();
       document.getElementById('msgApuracao').textContent = 'CSV de Produtividade & PRÓ baixado.';
     }
+
     async function registrarOcorrencia() {
       const mat = document.getElementById('ocColabSel').value;
       const data = document.getElementById('ocDataInp').value || todayISO();
@@ -802,11 +845,14 @@
       populateMonthFilter();
       renderOcorrencias();
     }
+
     function deleteOcorrencia(id) { db.ocorrencias = db.ocorrencias.filter(o => o.id !== id); saveDb(); populateMonthFilter(); renderOcorrencias(); }
+
     function renderOcorrencias() {
       const lista = db.ocorrencias.filter(o => matchMonth(o) && matchColab(o));
-      document.getElementById('listaOcorrenciasCards').innerHTML = lista.map(o => '<div class="list-card ' + (o.geraBloqueio ? 'alert' : '') + '"><div><strong>' + o.nome + '</strong> — ' + o.tipo + ' (' + fmtDateBR(o.data) + ') ' + (o.geraBloqueio ? '<span class="badge-no">Fora do PRÓ até ' + fmtDateBR(o.ate) + '</span>' : '<span class="badge-ok">RNC</span>') + '<div style="margin-top:4px;">' + o.motivo + '</div></div><button type="button" class="btn btn-sm btn-red" onclick="deleteOcorrencia(\'' + o.id + '\')">Excluir</button></div>').join('');
+      document.getElementById('listaOcorrenciasCards').innerHTML = lista.map(o => '<div class="list-card ' + (o.geraBloqueio ? 'alert' : '') + '"><div><strong>' + o.nome + '</strong> — ' + o.tipo + ' (' + fmtDateBR(o.data) + ') ' + (o.geraBloqueio ? '<span class="badge-no">Fora do PRÓ até ' + fmtDateBR(o.ate) + '</span>' : '<span class="badge-ok">RNC</span>') + '<div style="margin-top:4px;">' + o.motivo + '</div></div><button type="button" class="btn btn-sm btn-red" onclick="deleteOcorrencia('' + o.id + '')">Excluir</button></div>').join('');
     }
+
     async function registrarFeedback() {
       const mat = document.getElementById('fbColabSel').value;
       const data = document.getElementById('fbDataInp').value || todayISO();
@@ -821,11 +867,14 @@
       populateMonthFilter();
       renderFeedbacks();
     }
+
     function deleteFeedback(id) { db.feedbacks = db.feedbacks.filter(f => f.id !== id); saveDb(); populateMonthFilter(); renderFeedbacks(); }
+
     function renderFeedbacks() {
       const lista = db.feedbacks.filter(f => matchMonth(f) && matchColab(f));
-      document.getElementById('listaFeedbacksCards').innerHTML = lista.map(f => '<div class="list-card"><div><strong>' + f.nome + '</strong> (' + fmtDateBR(f.data) + ')<div style="margin-top:4px;">' + f.texto + '</div></div><button type="button" class="btn btn-sm btn-red" onclick="deleteFeedback(\'' + f.id + '\')">Excluir</button></div>').join('');
+      document.getElementById('listaFeedbacksCards').innerHTML = lista.map(f => '<div class="list-card"><div><strong>' + f.nome + '</strong> (' + fmtDateBR(f.data) + ')<div style="margin-top:4px;">' + f.texto + '</div></div><button type="button" class="btn btn-sm btn-red" onclick="deleteFeedback('' + f.id + '')">Excluir</button></div>').join('');
     }
+
     async function registrarDesligamento() {
       const mat = document.getElementById('deslColabSel').value;
       const data = document.getElementById('deslDataInp').value || todayISO();
@@ -840,11 +889,14 @@
       populateMonthFilter();
       renderDesligamentos();
     }
+
     function deleteDesligamento(id) { db.desligamentos = db.desligamentos.filter(d => d.id !== id); saveDb(); populateMonthFilter(); renderDesligamentos(); }
+
     function renderDesligamentos() {
       const lista = db.desligamentos.filter(d => matchMonth(d) && matchColab(d));
-      document.getElementById('listaDesligamentosCards').innerHTML = lista.map(d => '<div class="list-card alert"><div><strong>' + d.nome + '</strong> (' + fmtDateBR(d.data) + ')<div style="margin-top:4px;">' + d.motivo + '</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab(\'' + d.matricula + '\')">Inativar</button><button type="button" class="btn btn-sm btn-red" onclick="deleteDesligamento(\'' + d.id + '\')">Excluir</button></div></div>').join('');
+      document.getElementById('listaDesligamentosCards').innerHTML = lista.map(d => '<div class="list-card alert"><div><strong>' + d.nome + '</strong> (' + fmtDateBR(d.data) + ')<div style="margin-top:4px;">' + d.motivo + '</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab('' + d.matricula + '')">Inativar</button><button type="button" class="btn btn-sm btn-red" onclick="deleteDesligamento('' + d.id + '')">Excluir</button></div></div>').join('');
     }
+
     function salvarColaboradorEquipe() {
       const mat = document.getElementById('eqMat').value.trim();
       const nome = document.getElementById('eqNome').value.trim();
@@ -869,19 +921,23 @@
       populateColabSelectors();
       renderEquipe();
     }
+
     function editColab(mat) { const c = db.colaboradores.find(x => x.matricula === mat); if (!c) return; editingMatOriginal = c.matricula; document.getElementById('eqMat').value = c.matricula; document.getElementById('eqNome').value = c.nome; document.getElementById('msgEquipe').textContent = 'Editando matrícula ' + c.matricula + '...'; }
     function limparFormEquipe() { editingMatOriginal = null; document.getElementById('eqMat').value = ''; document.getElementById('eqNome').value = ''; document.getElementById('msgEquipe').textContent = ''; }
     function toggleAtivoColab(mat) { const c = db.colaboradores.find(x => x.matricula === mat); if (c) { c.ativo = !c.ativo; saveDb(); populateColabSelectors(); renderEquipe(); } }
     function deleteColab(mat) { if (!confirm('Excluir colaborador matrícula ' + mat + '?')) return; db.colaboradores = db.colaboradores.filter(c => c.matricula !== mat); saveDb(); populateColabSelectors(); renderEquipe(); }
+
     function renderEquipe() {
-      document.getElementById('tbodyEquipe').innerHTML = db.colaboradores.map(c => '<tr><td>' + c.matricula + '</td><td>' + c.nome + '</td><td><span class="' + (c.ativo ? 'badge-ok' : 'badge-no') + '">' + (c.ativo ? 'Ativo' : 'Inativo') + '</span></td><td style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-blue" onclick="editColab(\'' + c.matricula + '\')">Editar</button><button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab(\'' + c.matricula + '\')">' + (c.ativo ? 'Inativar' : 'Ativar') + '</button><button type="button" class="btn btn-sm btn-red" onclick="deleteColab(\'' + c.matricula + '\')">Excluir</button></td></tr>').join('');
+      document.getElementById('tbodyEquipe').innerHTML = db.colaboradores.map(c => '<tr><td>' + c.matricula + '</td><td>' + c.nome + '</td><td><span class="' + (c.ativo ? 'badge-ok' : 'badge-no') + '">' + (c.ativo ? 'Ativo' : 'Inativo') + '</span></td><td style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-blue" onclick="editColab('' + c.matricula + '')">Editar</button><button type="button" class="btn btn-sm btn-dark" onclick="toggleAtivoColab('' + c.matricula + '')">' + (c.ativo ? 'Inativar' : 'Ativar') + '</button><button type="button" class="btn btn-sm btn-red" onclick="deleteColab('' + c.matricula + '')">Excluir</button></td></tr>').join('');
     }
+
     function salvarUrlsPlanilhas() {
       db.config.urlNuvem = document.getElementById('cfgUrlNuvem').value.trim();
       db.config.urlPro = document.getElementById('cfgUrlPro').value.trim();
       saveDb();
       document.getElementById('msgPlanilhas').textContent = 'URLs salvas com sucesso.';
     }
+
     async function enviarFechamentoPro() {
       if (!db.config.urlPro) return alert('Informe a URL do Web App da Planilha 2 (Produtividade & PRÓ).');
       const mes = document.getElementById('filterMes').value;
@@ -891,6 +947,7 @@
       }
       document.getElementById('msgPlanilhas').textContent = 'Fechamento de ' + mes + ' enviado para a Planilha Produtividade e PRO V2.';
     }
+
     renderApp();
   </script>
 </body>
